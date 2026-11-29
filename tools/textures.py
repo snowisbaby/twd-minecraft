@@ -803,6 +803,8 @@ def main():
         "white_concrete": (lambda p, r, n: t_concrete(p, r, n, "#a8a59c"), 20),
     }
     tiles = {name: tile(name, fn, seed) for name, (fn, seed) in blocks.items()}
+    import blocks2
+    tiles2 = {name: tile(name, fn, seed) for name, (fn, seed) in blocks2.BATCH.items()}
     grass_map = colormap("grass", "#7c8a52", "#5f7046", "#a89a62", 30)
     foliage_map = colormap("foliage", "#6a7a40", "#4f6236", "#9a8a50", 31)
     title = title_logo(40)
@@ -843,10 +845,24 @@ def main():
                 big.alpha_composite(im, (i * 16, j * 16))
         shown.append(big.resize((144, 144), Image.NEAREST))
     preview_sheet(PREVIEW / "blocks.png", shown, 7, (160, 160))
+    fixed_tint = {"spruce_leaves": (97, 153, 97), "birch_leaves": (128, 167, 85)}
+    shown2 = []
+    for name in blocks2.BATCH:
+        im = tiles2[name]
+        if name in fixed_tint:
+            tiles[name] = im; im = tinted(name, fixed_tint[name])
+        elif name == "vine":
+            tiles[name] = im; im = tinted(name, fol_c)
+        big = Image.new("RGBA", (48, 48), (120, 140, 160, 255))
+        for i in range(3):
+            for j in range(3):
+                big.alpha_composite(im, (i * 16, j * 16))
+        shown2.append(big.resize((144, 144), Image.NEAREST))
+    preview_sheet(PREVIEW / "blocks2.png", shown2, 7, (160, 160))
     t = Image.new("RGBA", (256 * 3, 64 * 3 + 40), (34, 32, 30, 255))
     t.alpha_composite(title.resize((256 * 3, 64 * 3), Image.NEAREST), (0, 10))
     t.save(PREVIEW / "title.png")
-    print(f"Drew {len(walkers)} walkers, {len(people)} characters, {len(tiles)} block textures, 2 colour maps, logo and icon.")
+    print(f"Drew {len(walkers)} walkers, {len(people)} characters, {len(blocks) + len(blocks2.BATCH)} block textures, 2 colour maps, logo and icon.")
 
 
 if __name__ == "__main__":

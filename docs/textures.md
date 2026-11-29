@@ -8,7 +8,7 @@ Previews are in `docs/preview/`.
 |---|---|---|
 | Walkers (6 looks) | `assets/minecraft/textures/entity/zombie/zombie.png` and `assets/minecraft/optifine/random/entity/zombie/zombie2..6.png` | The extra looks need **Entity Texture Features**; without it every walker uses the first one |
 | Character skins (18) | `skins/*.png` | Standard 64x64 player skins. Load them on Easy NPC characters (Easy NPC's skin menu, custom skin) |
-| Blocks (20) | `assets/minecraft/textures/block/` | Weathered stone, bricks, planks, logs, dirt, dry grass, muted leaves, dirty cracked glass, grimy concrete |
+| Blocks (55) | `assets/minecraft/textures/block/` | Batch 1: weathered stone, bricks, planks, logs, dirt, dry grass, muted leaves, dirty cracked glass, grimy concrete. Batch 2 (`tools/blocks2.py`): rusty iron bars, boarded doors, trapdoor, asphalt (black concrete), red clay (terracotta), hay, barrels, farmland, dirt paths, spruce and birch, vines, dead bushes, cobwebs, crafting table, bookshelf, ladder |
 | Grass and leaf colour | `assets/minecraft/textures/colormap/` | Late-summer, dried-out greens in every biome |
 | Title screen | `assets/minecraft/textures/gui/title/` | "After the Turn" logo and "A survival story" under it |
 | Pack icon | `pack.png` | |
