@@ -21,7 +21,7 @@ CurseForge), so if a mod has no 1.20.1 Forge file, note it and we'll swap in the
 | Mod | Why | Alternative |
 |---|---|---|
 | Zombie Awareness | Walkers track sound, light and blood | Enhanced AI |
-| Hordes | Scheduled herds | |
+| The Hordes (by Smileycorp) | Scheduled herds, plus optional bite infection | |
 | Improved Mobs | Smarter mob AI (break doors, etc.) | |
 | Tough As Nails | Thirst and temperature | |
 | First Aid | Body-part injuries, bandages | |
