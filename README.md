@@ -23,6 +23,7 @@ scene texts. Every show name is swapped for an original character or place (`dat
 | `resourcepack/twd_resources/` | The resource pack source |
 | `docs/mods.md` | The mod list |
 | `docs/how-it-works.md` | How the story engine works and how to write a new chapter |
+| `docs/textures.md`, `tools/textures.py`, `skins/` | The original textures and character skins, and the script that draws them |
 
 ## Build
 

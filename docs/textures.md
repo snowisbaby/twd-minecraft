@@ -1,0 +1,17 @@
+# Textures
+
+Everything here is original pixel art drawn by `tools/textures.py`. No vanilla or show art is used.
+Run `python3 tools/textures.py`, then `python3 tools/build.py` to put the new resource pack in the pack.
+Previews are in `docs/preview/`.
+
+| What | Where | Notes |
+|---|---|---|
+| Walkers (6 looks) | `assets/minecraft/textures/entity/zombie/zombie.png` and `assets/minecraft/optifine/random/entity/zombie/zombie2..6.png` | The extra looks need **Entity Texture Features**; without it every walker uses the first one |
+| Character skins (18) | `skins/*.png` | Standard 64x64 player skins. Load them on Easy NPC characters (Easy NPC's skin menu, custom skin) |
+| Blocks (93) | `assets/minecraft/textures/block/` | Batch 1: weathered stone, bricks, planks, logs, dirt, dry grass, muted leaves, dirty cracked glass, grimy concrete. Batch 2 (`tools/blocks2.py`): rusty iron bars, boarded doors, trapdoor, asphalt (black concrete), red clay (terracotta), hay, barrels, farmland, dirt paths, spruce and birch, vines, dead bushes, cobwebs, crafting table, bookshelf, ladder. Batch 3 (`tools/blocks3.py`): hospital tiles (quartz), polished floors, stucco, sheet metal (iron block), iron cell doors and trapdoors, spruce house doors, stained wool, rusty stoves (furnace), birch and dark oak, mud, mud bricks, clay, moss, snow, rotting pumpkins, ores, bone blocks, rag torch |
+| Grass and leaf colour | `assets/minecraft/textures/colormap/` | Late-summer, dried-out greens in every biome |
+| Title screen | `assets/minecraft/textures/gui/title/` | "After the Turn" logo and "A survival story" under it |
+| Pack icon | `pack.png` | |
+
+To turn the resource pack on by default, enable `twd_resources` once in Options > Resource Packs before
+exporting the pack from CurseForge (CurseForge keeps `options.txt`).
