@@ -1,0 +1,2 @@
+# scene text from data/model/content/game/scenes.csv (beat rescue)
+tellraw @s ["", {"text": "The walkers swallow the deputy's horse and he crawls under a tank. You're in a doorway across the street, too scared to move. Then a voice comes over the tank's radio: Danny, a kid in a baseball cap, telling you both how to get out. He gets you up to the department store roof.", "color": "gray", "italic": true}]

@@ -1,0 +1,153 @@
+{
+  "id": "ch1",
+  "number": 1,
+  "title": "Chapter 1: The Quarry",
+  "subtitle": "Atlanta has fallen. Find the others.",
+  "join_point": "quarry",
+  "arrival": "rick",
+  "icon": "minecraft:compass",
+  "trust": {"close": 40, "others": 10},
+
+  "_comment_choices": "Choice points come from data/model/content/game. 'flags' make the model's chances deterministic for Minecraft: missing:<event> means the event doesn't happen, lives:/dies:<name> fix who survives. 'skip' hides an option that only makes sense in the text game.",
+  "choices": {
+    "merle": {
+      "giver": "Merle",
+      "options": {
+        "cuff": {"after": ["despawn:Merle"]},
+        "talk": {"flags": ["missing:merle_cuffed"]},
+        "return": {"after": ["despawn:Merle"]}
+      }
+    },
+    "camp": {
+      "giver": "Dale",
+      "options": {
+        "guard": {"flags": ["lives:Amy"]},
+        "fire": {"flags": ["dies:Amy"]},
+        "run": {"flags": ["dies:Amy"]}
+      }
+    },
+    "cdc": {
+      "giver": "Jenner",
+      "options": {
+        "stay": {"skip": true},
+        "andrea": {},
+        "jacqui": {"flags": ["lives:Jacqui"]},
+        "window": {}
+      }
+    }
+  },
+
+  "beats": [
+    {
+      "id": "city",
+      "quest": "Alone in the City",
+      "description": "You've been hiding above a pawn shop in the city for days, rationing vending machine food. Then a deputy rides down the empty street on a horse.",
+      "trigger": {"type": "start"},
+      "do": ["title", "intro", "spawn:Glenn", "spawn:Rick",
+             "say:Glenn:Hey! You, in the doorway! If you want to live, come with me. Now!"],
+      "rewards": [{"item": "minecraft:bread", "count": 3}]
+    },
+    {
+      "id": "rescue",
+      "quest": "Off the Street",
+      "description": "Someone is yelling at you from across the street. Talk to Danny before the walkers close in.",
+      "trigger": {"type": "talk", "npc": "Glenn"},
+      "do": ["scene:glenn_saves_rick", "spawn:Merle", "spawn:T-Dog", "spawn:Andrea", "spawn:Morales", "spawn:Jacqui",
+             "say:Merle:Well, look what the cat dragged in. Another mouth to feed."],
+      "rewards": [{"item": "minecraft:leather_chestplate", "count": 1}]
+    },
+    {
+      "id": "rooftop",
+      "quest": "Trouble on the Roof",
+      "description": "Boone has a gun and a temper. Talk to him, and decide what you do.",
+      "trigger": {"type": "choice", "choice": "merle"},
+      "do": ["scene:merle_cuffed", "despawn:T-Dog", "despawn:Andrea", "despawn:Morales", "despawn:Jacqui", "despawn:Glenn", "despawn:Rick",
+             "site:camp:320:40",
+             "say:Glenn:The camp's up at the quarry, east of the city. I'll see you there. Stay off the main roads."],
+      "rewards": [{"item": "minecraft:iron_axe", "count": 1}]
+    },
+    {
+      "id": "quarry",
+      "quest": "The Quarry Camp",
+      "description": "Get out of the city and find the camp at the quarry. The coordinates are in chat.",
+      "trigger": {"type": "reach", "site": "camp", "radius": 24},
+      "do": ["spawn:Rick", "spawn:Glenn", "spawn:Shane", "spawn:Lori", "spawn:Carl", "spawn:Dale", "spawn:Carol", "spawn:Sophia",
+             "spawn:Ed", "spawn:Andrea", "spawn:Amy", "spawn:T-Dog", "spawn:Morales", "spawn:Jacqui", "spawn:Jim", "spawn:Daryl",
+             "spawn_if:missing:merle_cuffed:Merle",
+             "scene:reunion"],
+      "rewards": [{"item": "minecraft:cooked_beef", "count": 4}]
+    },
+    {
+      "id": "earn",
+      "quest": "Earn Your Place",
+      "description": "Wade runs this camp, and everybody here pulls their weight. Bring in light, food and a real weapon, and set up a fire.",
+      "trigger": {"type": "ftb", "tasks": [
+        {"item": "minecraft:torch", "count": 16, "title": "Light for the camp"},
+        {"item": "minecraft:stone_sword", "count": 1, "title": "A real weapon"},
+        {"item": "minecraft:bread", "count": 6, "title": "Food for the camp"},
+        {"item": "minecraft:campfire", "count": 1, "title": "A fire"}
+      ]},
+      "do": ["say:Shane:You pull your weight. Good. Walt wants a word about the night watch."],
+      "rewards": [{"item": "minecraft:shield", "count": 1}]
+    },
+    {
+      "id": "watch",
+      "quest": "The Night Watch",
+      "description": "Walt keeps watch from the roof of his RV. Talk to him about tonight.",
+      "trigger": {"type": "choice", "choice": "camp"},
+      "do": ["say:Dale:Then get ready. They come out of the trees after dark."],
+      "rewards": [{"item": "minecraft:torch", "count": 16}]
+    },
+    {
+      "id": "attack",
+      "quest": "The Night They Came",
+      "description": "Walkers attack the camp after dark. Survive until morning or put down every one of them.",
+      "trigger": {"type": "wave", "count": 12, "radius": 18},
+      "do": ["scene:camp_attack", "despawn:Ed", "despawn_unless:lives:Amy:Amy"],
+      "rewards": [{"item": "minecraft:golden_apple", "count": 1}]
+    },
+    {
+      "id": "goodbyes",
+      "quest": "Goodbyes",
+      "description": "Hector is taking his family to look for relatives in Birmingham. Say goodbye.",
+      "trigger": {"type": "talk", "npc": "Morales"},
+      "do": ["scene:morales_leaves", "despawn:Morales"],
+      "rewards": [{"item": "minecraft:map", "count": 1}]
+    },
+    {
+      "id": "decide",
+      "quest": "What Comes Next",
+      "description": "Earl's bite is getting worse and the quarry isn't safe. Talk to Cole.",
+      "trigger": {"type": "talk", "npc": "Rick"},
+      "do": ["say:Rick:If anyone has answers, it's the disease center in the city. We leave at first light.",
+             "despawn_all", "site:cdc:-60:-380"],
+      "rewards": [{"item": "minecraft:arrow", "count": 16}]
+    },
+    {
+      "id": "cdc_arrive",
+      "quest": "The Disease Center",
+      "description": "Get the group to the disease center. The coordinates are in chat.",
+      "trigger": {"type": "reach", "site": "cdc", "radius": 24},
+      "do": ["spawn:Jenner", "spawn:Jacqui", "spawn:Rick", "spawn:Shane", "spawn:Andrea", "spawn:Dale", "spawn:Carol", "spawn:Glenn",
+             "say:Jenner:You're the first people I've seen in two months. Come in, quickly, before they smell you."],
+      "rewards": [{"item": "minecraft:potion", "count": 1, "nbt": "{Potion:\"minecraft:healing\"}"}]
+    },
+    {
+      "id": "countdown",
+      "quest": "The Countdown",
+      "description": "Dr. Halvorsen has sealed the doors. Talk to him, and decide what you do before the building burns.",
+      "trigger": {"type": "choice", "choice": "cdc"},
+      "do": ["countdown:cdc:3600:48",
+             "say:Jenner:The building will burn itself clean. You have three minutes. I'm sorry."],
+      "rewards": []
+    },
+    {
+      "id": "escape",
+      "quest": "Get Out",
+      "description": "Get at least 48 blocks from the disease center before the countdown ends.",
+      "trigger": {"type": "escape", "site": "cdc", "radius": 48, "scene_type": "escape"},
+      "do": ["scene:cdc", "despawn_all", "chapter_complete"],
+      "rewards": [{"item": "minecraft:iron_sword", "count": 1}, {"item": "minecraft:experience_bottle", "count": 8}]
+    }
+  ]
+}

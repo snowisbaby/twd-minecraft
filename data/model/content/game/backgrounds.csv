@@ -1,0 +1,13 @@
+background,bonus,close_s1_2,close_s3,close_s4,close_s5,close_s6,close_s9,trust_all,trust,fits,conviction_trust,extra,note
+Nurse or medic,medical 0.1,Lori,Hershel,Hershel,Rosita,Denise,Siddiq,,,,,survive carl_shot Carl 0.1,better odds when someone is hurt; Carl's surgery goes better if you're at the farm
+Hunter,tracking 0.1,Daryl,Daryl,Daryl,Daryl,Daryl,Daryl,,,"found, whisperer",,event sophia_missing 0.85,better odds tracking or on a run; Sophia is a little less likely to be lost
+Police officer,fight 0.05,"Rick, Shane","Rick, Michonne","Rick, Michonne","Rick, Michonne","Rick, Michonne",Michonne,,Hershel 0.05,rick,,,"a little better in fights, and you know how to keep order: Hershel trusts you a little more"
+Military or soldier,fight 0.15; terminus 0.05,Shane,Tyreese,"Tyreese, Abraham, Rosita","Abraham, Rosita","Abraham, Rosita",Rosita,,,"abraham, soldier, reaper",,,"much better odds in fights, and a little better in the boxcar at Terminus"
+Mechanic or builder,escape 0.1; defense 0.1,"Dale, T-Dog",Glenn,"Glenn, Eugene","Eugene, Tara",Eugene,Eugene,,,camp,,,better odds escaping or defending a place
+Student,,,,,,,,0.1,,,,,"no skill bonus, but everyone starts trusting you a little more"
+Farmer,defense 0.1; farm_falls 0.05,"Hershel, Maggie",Hershel,"Hershel, Rick",Maggie,Maggie,Ezekiel,,,"farm, bus, hilltop",,,"better odds defending a place, and the night the farm falls"
+Teacher,,"Carol, Carl","Carol, Carl, Beth","Carol, Lizzie, Mika","Carol, Carl",Carol,Judith,,,,,survive mika_killed Mika 0.1; event sophia_missing 0.9,"no skill bonus, but the kids are a little safer around you: Sophia is less likely to be lost, and Mika has better odds at the grove"
+Ex-con,fight 0.05,Merle,"Merle, Tomas","Governor, Joe",Daryl,Dwight,Negan,-0.1,,"inmate, govcamp, claimers, savior",,,"a little better in fights; men like Merle, Tomas and Joe trust you, the group less so"
+Delivery driver,escape 0.05; tracking 0.05,Glenn,Glenn,Glenn,Glenn,Glenn,Aaron,,,run,,,a little better escaping and on runs
+Pastor,,Dale,Hershel,Hershel,Gabriel,Gabriel,Gabriel,,,church,1.5,,"no skill bonus, but standing on conviction earns you half again as much trust"
+Musician,,"Andrea, Amy",Beth,Beth,Beth,,,,,road,,event beth_taken 0.85,no skill bonus; Beth is a little less likely to be taken

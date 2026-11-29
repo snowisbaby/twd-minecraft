@@ -1,0 +1,13 @@
+{
+  "minecraft": {
+    "version": "1.20.1",
+    "modLoaders": [{ "id": "forge-47.3.0", "primary": true }]
+  },
+  "manifestType": "minecraftModpack",
+  "manifestVersion": 1,
+  "name": "After the Turn",
+  "version": "0.1.0",
+  "author": "snowisbaby",
+  "files": [],
+  "overrides": "overrides"
+}

@@ -1,0 +1,4 @@
+# scene text from data/model/content/game/scenes.csv (beat rooftop)
+execute if score @s twd.ch1c1 matches 1 run tellraw @s ["", {"text": "On the department store roof, Boone beats Marcus and holds the group at gunpoint until Cole cuffs him to a pipe. When the walkers break in, Marcus drops the key down a drain. Boone is left on the roof, screaming.", "color": "gray", "italic": true}]
+execute if score @s twd.ch1c1 matches 2 run tellraw @s ["", {"text": "You get between Boone and Marcus and keep talking until Boone lowers the gun, laughing like it was his idea. Cole doesn't need the cuffs. Boone comes down off the roof with everyone else.", "color": "gray", "italic": true}]
+execute if score @s twd.ch1c1 matches 3 run tellraw @s ["", {"text": "Cole cuffs Boone and the key goes down the drain. Back at camp you can't sleep. You go back with Marcus, Cole and Jesse, and find only a hacksaw and Boone's hand.", "color": "gray", "italic": true}]

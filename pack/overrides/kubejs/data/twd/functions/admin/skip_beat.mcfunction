@@ -1,0 +1,12 @@
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 11 run function twd:ch1/beat/b11
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 10 run function twd:ch1/beat/b10
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 9 run function twd:ch1/beat/b9
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 8 run function twd:ch1/beat/b8
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 7 run function twd:ch1/beat/b7
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 6 run function twd:ch1/beat/b6
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 5 run function twd:ch1/beat/b5
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 4 run function twd:ch1/beat/b4
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 3 run function twd:ch1/beat/b3
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 2 run function twd:ch1/beat/b2
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 1 run function twd:ch1/beat/b1
+execute if score @s twd.ch matches 1 if score @s twd.stage matches 0 run function twd:ch1/beat/b0

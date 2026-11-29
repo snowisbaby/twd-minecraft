@@ -1,0 +1,9 @@
+execute if score @s twd.pick matches 11 if score @s twd.pending matches 1 if score @s twd.ch matches 1 run function twd:ch1/choice/c1/o1
+execute if score @s twd.pick matches 12 if score @s twd.pending matches 1 if score @s twd.ch matches 1 run function twd:ch1/choice/c1/o2
+execute if score @s twd.pick matches 13 if score @s twd.pending matches 1 if score @s twd.ch matches 1 run function twd:ch1/choice/c1/o3
+execute if score @s twd.pick matches 21 if score @s twd.pending matches 2 if score @s twd.ch matches 1 run function twd:ch1/choice/c2/o1
+execute if score @s twd.pick matches 22 if score @s twd.pending matches 2 if score @s twd.ch matches 1 run function twd:ch1/choice/c2/o2
+execute if score @s twd.pick matches 23 if score @s twd.pending matches 2 if score @s twd.ch matches 1 run function twd:ch1/choice/c2/o3
+execute if score @s twd.pick matches 32 if score @s twd.pending matches 3 if score @s twd.ch matches 1 run function twd:ch1/choice/c3/o2
+execute if score @s twd.pick matches 33 if score @s twd.pending matches 3 if score @s twd.ch matches 1 run function twd:ch1/choice/c3/o3
+execute if score @s twd.pick matches 34 if score @s twd.pending matches 3 if score @s twd.ch matches 1 run function twd:ch1/choice/c3/o4

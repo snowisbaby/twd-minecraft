@@ -1,0 +1,39 @@
+scoreboard objectives add twd.ch dummy
+scoreboard objectives add twd.stage dummy
+scoreboard objectives add twd.sub dummy
+scoreboard objectives add twd.pending dummy
+scoreboard objectives add twd.timer dummy
+scoreboard objectives add twd.dx dummy
+scoreboard objectives add twd.dz dummy
+scoreboard objectives add twd.tmp dummy
+scoreboard objectives add twd.ch1c1 dummy
+scoreboard objectives add twd.ch1c2 dummy
+scoreboard objectives add twd.ch1c3 dummy
+scoreboard objectives add twd.t.danny dummy
+scoreboard objectives add twd.t.cole dummy
+scoreboard objectives add twd.t.boone dummy
+scoreboard objectives add twd.t.marcus dummy
+scoreboard objectives add twd.t.paige dummy
+scoreboard objectives add twd.t.hector dummy
+scoreboard objectives add twd.t.opal dummy
+scoreboard objectives add twd.t.wade dummy
+scoreboard objectives add twd.t.nora dummy
+scoreboard objectives add twd.t.eli dummy
+scoreboard objectives add twd.t.walt dummy
+scoreboard objectives add twd.t.ruth dummy
+scoreboard objectives add twd.t.lily dummy
+scoreboard objectives add twd.t.vern dummy
+scoreboard objectives add twd.t.tess dummy
+scoreboard objectives add twd.t.earl dummy
+scoreboard objectives add twd.t.jesse dummy
+scoreboard objectives add twd.t.lars dummy
+scoreboard objectives add twd.camp.x dummy
+scoreboard objectives add twd.camp.z dummy
+scoreboard objectives add twd.cdc.x dummy
+scoreboard objectives add twd.cdc.z dummy
+scoreboard objectives add twd.pick trigger
+scoreboard players set #-1 twd.tmp -1
+bossbar add twd:wave {"text": "Walkers", "color": "red"}
+bossbar set twd:wave color red
+bossbar add twd:countdown {"text": "Time until the building burns", "color": "yellow"}
+bossbar set twd:countdown color yellow
