@@ -34,7 +34,7 @@ CurseForge), so if a mod has no 1.20.1 Forge file, note it and we'll swap in the
 |---|---|
 | Timeless and Classics Zero (TaCZ) | Guns. They're loud, so walkers come running |
 | Better Combat + Player Animator | Melee that feels good (knives, machetes, bats) |
-| Epic Knights or Simply Swords | Extra melee weapons (machete, katana-style blade) |
+| Simply Swords | Extra melee weapons (in use). Consider turning off the magical unique weapons in its config to keep the tone gritty |
 
 ## World
 

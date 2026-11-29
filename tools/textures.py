@@ -810,6 +810,12 @@ def main():
     import blocks4
     tiles4 = {name: tile(name, fn, seed) for name, (fn, seed) in blocks4.BATCH.items()}
     water = blocks4.write_water(RP)
+    import items, json as _json
+    item_imgs, item_names = items.draw_all(RP)
+    lang = RP / "lang" / "en_us.json"
+    data = _json.loads(lang.read_text())
+    data.update(item_names)
+    lang.write_text(_json.dumps(data, indent=2) + "\n")
     grass_map = colormap("grass", "#7c8a52", "#5f7046", "#a89a62", 30)
     foliage_map = colormap("foliage", "#6a7a40", "#4f6236", "#9a8a50", 31)
     title = title_logo(40)
@@ -887,6 +893,7 @@ def main():
                 big.alpha_composite(im, (i * 16, j * 16))
         shown4.append(big.resize((144, 144), Image.NEAREST))
     preview_sheet(PREVIEW / "blocks4.png", shown4, 7, (160, 160))
+    preview_sheet(PREVIEW / "items.png", [im.resize((96, 96), Image.NEAREST) for im in item_imgs.values()], 10, (112, 112))
     t = Image.new("RGBA", (256 * 3, 64 * 3 + 40), (34, 32, 30, 255))
     t.alpha_composite(title.resize((256 * 3, 64 * 3), Image.NEAREST), (0, 10))
     t.save(PREVIEW / "title.png")
