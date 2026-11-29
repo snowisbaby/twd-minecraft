@@ -812,6 +812,8 @@ def main():
     water = blocks4.write_water(RP)
     import items, json as _json
     item_imgs, item_names = items.draw_all(RP)
+    import gui
+    g = gui.draw_all(RP)
     lang = RP / "lang" / "en_us.json"
     data = _json.loads(lang.read_text())
     data.update(item_names)
@@ -893,6 +895,16 @@ def main():
                 big.alpha_composite(im, (i * 16, j * 16))
         shown4.append(big.resize((144, 144), Image.NEAREST))
     preview_sheet(PREVIEW / "blocks4.png", shown4, 7, (160, 160))
+    g["panorama"].resize((2048 * 3 // 4, 512 * 3 // 8)).save(PREVIEW / "gui_panorama.png")
+    screens = Image.new("RGBA", (176 * 4 + 50, 260), (34, 32, 30, 255))
+    for k, name in enumerate(("inventory", "crafting", "furnace", "chest")):
+        im = g[name].crop((0, 0, 176, 222 if name == "chest" else 166))
+        screens.alpha_composite(im, (10 + k * 186, 10))
+    screens = screens.resize((screens.width * 2, screens.height * 2), Image.NEAREST)
+    screens.save(PREVIEW / "gui_screens.png")
+    w = g["widgets"].crop((0, 0, 200, 206))
+    wbg = Image.new("RGBA", w.size, (90, 110, 130, 255)); wbg.alpha_composite(w)
+    wbg.resize((600, 618), Image.NEAREST).save(PREVIEW / "gui_widgets.png")
     preview_sheet(PREVIEW / "items.png", [im.resize((96, 96), Image.NEAREST) for im in item_imgs.values()], 10, (112, 112))
     t = Image.new("RGBA", (256 * 3, 64 * 3 + 40), (34, 32, 30, 255))
     t.alpha_composite(title.resize((256 * 3, 64 * 3), Image.NEAREST), (0, 10))

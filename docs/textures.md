@@ -12,6 +12,7 @@ Previews are in `docs/preview/`.
 | Grass and leaf colour | `assets/minecraft/textures/colormap/` | Late-summer, dried-out greens in every biome |
 | Title screen | `assets/minecraft/textures/gui/title/` | "After the Turn" logo and "A survival story" under it |
 | Items (46) | `assets/minecraft/textures/item/` (`tools/items.py`) | Vanilla items reskinned and renamed (lang file): bat, lead pipe, machete, kitchen knife, rebar spear, axes, pickaxe, shovel, hunting bow, crossbow, bolts, canned soup/beans/stew, jerky, stale bread, bruised apple, crackers, walker flesh, first aid kit, journal, lighter, moonshine, scrap metal, twine, rusty buckets |
+| GUI (`tools/gui.py`) | `assets/minecraft/textures/gui/` | Title panorama (foggy dusk, treeline, ruined town, water tower), menu background, widgets.png (hotbar, selected slot, plank buttons, language and lock buttons), and stained-cardboard inventory, chest, crafting table and furnace screens drawn on the 1.20.1 slot positions |
 | Pack icon | `pack.png` | |
 
 To turn the resource pack on by default, enable `twd_resources` once in Options > Resource Packs before
