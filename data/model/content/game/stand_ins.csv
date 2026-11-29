@@ -1,0 +1,11 @@
+character,stand_in,strength,note
+Rick,Shane,0.7,Shane leads the group if Rick is gone
+Rick,Hershel,0.5,Hershel keeps the group together
+Rick,Daryl,0.5,Daryl leads on the road
+Rick,Michonne,0.6,Michonne leads Alexandria
+Daryl,Glenn,0.5,Glenn takes the runs and the scouting
+Hershel,Maggie,0.5,Maggie looks after the farm's people
+Glenn,Maggie,0.4,Maggie takes Glenn's place on runs
+Maggie,Sasha,0.5,Sasha keeps Maggie's party moving
+Tyreese,Sasha,0.5,Sasha looks after Tyreese's people
+Carol,Tyreese,0.5,Tyreese gets the group out of Terminus if Carol can't

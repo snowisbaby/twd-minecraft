@@ -1,0 +1,186 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ch1"
+	group: ""
+	icon: "minecraft:compass"
+	id: "C6203768FA7B4AE0"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: []
+			description: ["You've been hiding above a pawn shop in the city for days, rationing vending machine food. Then a deputy rides down the empty street on a horse."]
+			id: "4783353095580A24"
+			rewards: [
+				{ count: 3, id: "8FB31B0F1C05ADF5", item: { Count: 1b, id: "minecraft:bread" }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b0", criterion: "", id: "E124306E9DD9E193", type: "advancement" }
+			]
+			title: "Alone in the City"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4783353095580A24"]
+			description: ["Someone is yelling at you from across the street. Talk to Danny before the walkers close in."]
+			id: "4D0A92AA9FB115FC"
+			rewards: [
+				{ count: 1, id: "20459FABD0BD5E25", item: { Count: 1b, id: "minecraft:leather_chestplate" }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b1", criterion: "", id: "AAB19FA7D01E130F", type: "advancement" }
+			]
+			title: "Off the Street"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4D0A92AA9FB115FC"]
+			description: ["Boone has a gun and a temper. Talk to him, and decide what you do."]
+			id: "59D100C3D2652C35"
+			rewards: [
+				{ count: 1, id: "AF1D7319DB5F507D", item: { Count: 1b, id: "minecraft:iron_axe" }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b2", criterion: "", id: "888751E14C6CF25E", type: "advancement" }
+			]
+			title: "Trouble on the Roof"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["59D100C3D2652C35"]
+			description: ["Get out of the city and find the camp at the quarry. The coordinates are in chat."]
+			id: "C53CF201693B048B"
+			rewards: [
+				{ count: 4, id: "3FDF8CD7D21AADD4", item: { Count: 1b, id: "minecraft:cooked_beef" }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b3", criterion: "", id: "543973CCE767D6D1", type: "advancement" }
+			]
+			title: "The Quarry Camp"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C53CF201693B048B"]
+			description: ["Wade runs this camp, and everybody here pulls their weight. Bring in light, food and a real weapon, and set up a fire."]
+			id: "80E6DE5CB0BDBAFD"
+			rewards: [
+				{ count: 1, id: "416B39A4394D12F5", item: { Count: 1b, id: "minecraft:shield" }, type: "item" }
+				{ command: "/execute as {p} at {p} run function twd:ch1/ftb/b4", id: "AAFC98DA8FBB391A", player_command: false, silent: true, type: "command", auto: "enabled" }
+			]
+			tasks: [
+				{ count: 16L, id: "764A32F61BDDD026", item: { Count: 1b, id: "minecraft:torch" }, title: "Light for the camp", type: "item" }
+				{ count: 1L, id: "0E7CFD8D7FF79F60", item: { Count: 1b, id: "minecraft:stone_sword" }, title: "A real weapon", type: "item" }
+				{ count: 6L, id: "FFD0A947E0A52FB3", item: { Count: 1b, id: "minecraft:bread" }, title: "Food for the camp", type: "item" }
+				{ count: 1L, id: "F6EBB16232B7E8CA", item: { Count: 1b, id: "minecraft:campfire" }, title: "A fire", type: "item" }
+			]
+			title: "Earn Your Place"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["80E6DE5CB0BDBAFD"]
+			description: ["Walt keeps watch from the roof of his RV. Talk to him about tonight."]
+			id: "BF82F5E47BAE77D0"
+			rewards: [
+				{ count: 16, id: "E060B1EA53DF7147", item: { Count: 1b, id: "minecraft:torch" }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b5", criterion: "", id: "48C727515382900F", type: "advancement" }
+			]
+			title: "The Night Watch"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["BF82F5E47BAE77D0"]
+			description: ["Walkers attack the camp after dark. Survive until morning or put down every one of them."]
+			id: "D8A8CD2F59466D56"
+			rewards: [
+				{ count: 1, id: "10982539EAF0DC72", item: { Count: 1b, id: "minecraft:golden_apple" }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b6", criterion: "", id: "665B02B1891228E4", type: "advancement" }
+			]
+			title: "The Night They Came"
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["D8A8CD2F59466D56"]
+			description: ["Hector is taking his family to look for relatives in Birmingham. Say goodbye."]
+			id: "D5784572EC6E6B9D"
+			rewards: [
+				{ count: 1, id: "85AD6232EF5D49C2", item: { Count: 1b, id: "minecraft:map" }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b7", criterion: "", id: "1DF5E8C548E5F506", type: "advancement" }
+			]
+			title: "Goodbyes"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["D5784572EC6E6B9D"]
+			description: ["Earl's bite is getting worse and the quarry isn't safe. Talk to Cole."]
+			id: "BF27BEE3C2C17F0B"
+			rewards: [
+				{ count: 16, id: "5FC92BE695527365", item: { Count: 1b, id: "minecraft:arrow" }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b8", criterion: "", id: "B2B37098D81093D8", type: "advancement" }
+			]
+			title: "What Comes Next"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["BF27BEE3C2C17F0B"]
+			description: ["Get the group to the disease center. The coordinates are in chat."]
+			id: "8561B16F0134613B"
+			rewards: [
+				{ count: 1, id: "FF5544AF0B1D2A03", item: { Count: 1b, id: "minecraft:potion", tag: {Potion:"minecraft:healing"} }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b9", criterion: "", id: "E8794ED03976A057", type: "advancement" }
+			]
+			title: "The Disease Center"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["8561B16F0134613B"]
+			description: ["Dr. Halvorsen has sealed the doors. Talk to him, and decide what you do before the building burns."]
+			id: "D8E77F3877F159F6"
+			rewards: [
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b10", criterion: "", id: "5C2A7BCA4FD2A85C", type: "advancement" }
+			]
+			title: "The Countdown"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["D8E77F3877F159F6"]
+			description: ["Get at least 48 blocks from the disease center before the countdown ends."]
+			id: "B0A0839E86F11C49"
+			rewards: [
+				{ count: 1, id: "C1F8DF02CA8FE9CD", item: { Count: 1b, id: "minecraft:iron_sword" }, type: "item" }
+				{ count: 8, id: "C0B72D5BF095AE14", item: { Count: 1b, id: "minecraft:experience_bottle" }, type: "item" }
+			]
+			tasks: [
+				{ advancement: "twd:ch1/b11", criterion: "", id: "B72838E4438C7D3B", type: "advancement" }
+			]
+			title: "Get Out"
+			x: 0.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["Atlanta has fallen. Find the others."]
+	title: "Chapter 1: The Quarry"
+}

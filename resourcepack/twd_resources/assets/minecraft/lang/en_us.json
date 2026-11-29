@@ -1,0 +1,9 @@
+{
+  "entity.minecraft.zombie": "Walker",
+  "entity.minecraft.zombie_villager": "Walker",
+  "entity.minecraft.husk": "Dried Walker",
+  "entity.minecraft.drowned": "Waterlogged Walker",
+  "entity.minecraft.villager.nitwit": "Survivor",
+  "menu.singleplayer": "Start Surviving",
+  "menu.multiplayer": "Find Other Survivors"
+}

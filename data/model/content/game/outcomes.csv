@@ -1,0 +1,6 @@
+scene_type,hurt,dies
+escape,"You make it out, but not clean: a fall, a gash and a night of fever.",You don't make it out.
+defense,"A walker gets its teeth into your jacket, not your arm. You'll have the bruises for weeks.",They pull you down before anyone can reach you.
+tracking,You twist your ankle in the creek bed and limp back hours late.,You don't come back from the woods.
+medical,A stray shot grazes your arm.,The second shot finds you.
+fight,"The fight leaves you bloodied and shaking, but alive.",You lose the fight.
