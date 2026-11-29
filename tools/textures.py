@@ -807,6 +807,9 @@ def main():
     tiles2 = {name: tile(name, fn, seed) for name, (fn, seed) in blocks2.BATCH.items()}
     import blocks3
     tiles3 = {name: tile(name, fn, seed) for name, (fn, seed) in blocks3.BATCH.items()}
+    import blocks4
+    tiles4 = {name: tile(name, fn, seed) for name, (fn, seed) in blocks4.BATCH.items()}
+    water = blocks4.write_water(RP)
     grass_map = colormap("grass", "#7c8a52", "#5f7046", "#a89a62", 30)
     foliage_map = colormap("foliage", "#6a7a40", "#4f6236", "#9a8a50", 31)
     title = title_logo(40)
@@ -872,10 +875,22 @@ def main():
                 big.alpha_composite(im, (i * 16, j * 16))
         shown3.append(big.resize((144, 144), Image.NEAREST))
     preview_sheet(PREVIEW / "blocks3.png", shown3, 7, (160, 160))
+    shown4 = []
+    tiles["water_still"] = water
+    for name in list(blocks4.BATCH) + ["water_still"]:
+        im = tiles4.get(name, water)
+        if name == "water_still":
+            im = tinted(name, (63, 118, 228))  # the default river colour
+        big = Image.new("RGBA", (48, 48), (120, 140, 160, 255))
+        for i in range(3):
+            for j in range(3):
+                big.alpha_composite(im, (i * 16, j * 16))
+        shown4.append(big.resize((144, 144), Image.NEAREST))
+    preview_sheet(PREVIEW / "blocks4.png", shown4, 7, (160, 160))
     t = Image.new("RGBA", (256 * 3, 64 * 3 + 40), (34, 32, 30, 255))
     t.alpha_composite(title.resize((256 * 3, 64 * 3), Image.NEAREST), (0, 10))
     t.save(PREVIEW / "title.png")
-    print(f"Drew {len(walkers)} walkers, {len(people)} characters, {len(blocks) + len(blocks2.BATCH) + len(blocks3.BATCH)} block textures, 2 colour maps, logo and icon.")
+    print(f"Drew {len(walkers)} walkers, {len(people)} characters, {len(blocks) + len(blocks2.BATCH) + len(blocks3.BATCH) + len(blocks4.BATCH) + 2} block textures, 2 colour maps, logo and icon.")
 
 
 if __name__ == "__main__":
