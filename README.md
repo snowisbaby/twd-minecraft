@@ -18,6 +18,7 @@ scene texts. Every show name is swapped for an original character or place (`dat
 | `data/chapters/ch1.json` | How Chapter 1 plays in Minecraft: beats, triggers, quests, rewards |
 | `tools/build.py` | Generates the datapack, quest book and zips from the files above |
 | `tools/check.py` | Static checks on what the build generated |
+| `tools/mapgen/` | The map generator: builds an explorable Season 1 county in a superflat world (`docs/maps/season1.md`) |
 | `pack/manifest.json` | CurseForge pack manifest (mods get added in the CurseForge app) |
 | `pack/overrides/` | Everything that ships inside the pack: configs, the generated datapack, quests, resource pack |
 | `resourcepack/twd_resources/` | The resource pack source |
@@ -64,3 +65,9 @@ Admin commands:
 
 Chapter 1 (the quarry, Season 1) is a playable slice. NPCs are placeholder villagers with names until
 Easy NPC skins and real structures are in. Chapters 2 to 10 follow the data model's join points.
+
+## Season 1 map
+
+`python3 tools/mapgen/build_map.py` writes `dist/twd_map_datapack.zip`. In a superflat 1.20.1 world with
+structures off, add it next to the story datapack and run `/function twd_map:s1/build`. See
+`docs/maps/season1.md` for the layout, the sketch and the commands.
