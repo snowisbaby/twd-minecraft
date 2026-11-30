@@ -2,8 +2,8 @@
 
 World layout (x east, z south), 1024 x 768 blocks from (0, 0). Ground level y = -52 (grass on top).
 King County (Harrison Memorial, the sheriff's department, the Grimes and Jones houses, the park, the gas
-station) sits south-west; Rick's route runs past the farmhouse and up I-85, whose outbound lanes are jammed,
-into Atlanta (department store, tank, construction site, Vatos). The quarry camp overlooks the city from the
+station) sits south-west. Rick's route runs up a country road past the lone gas station and the farmhouse
+with the horse, then along I-85, whose outbound lanes are jammed, into Atlanta (department store, tank, construction site, Vatos). The quarry camp overlooks the city from the
 east and the CDC is on the city's north-east edge.
 """
 import math
@@ -24,22 +24,23 @@ RURAL, WOODS, CITY, TOWN, FARM, QUARRY, CDC, CAMP, SHORE, PARK = range(10)
 
 CITY_R = (470, 40, 750, 340)
 TOWN_R = (40, 470, 330, 740)
-FARM_R = (60, 290, 330, 455)
+FARM_R = (125, 320, 380, 425)
 CDC_AREA = (780, 40, 922, 148)
 CDC_OFF = (60, 10)                 # the CDC, camp, Vatos and barricade builders are written at these offsets
-CAMP_AREA = (835, 255, 900, 302)
-CAMP_OFF = (70, -60)
+CAMP_AREA = (855, 335, 920, 382)
+CAMP_OFF = (90, 20)
 NURSING = (680, 350, 725, 390)
 NURSING_OLD = (690, 250, 735, 290)
 NURSING_OFF = (-10, 100)
-CHECKPOINT_OFF = (70, -130)
-QUARRY_C = (920, 352, 62, 46)    # cx, cz, rx, rz
+CHECKPOINT_OFF = (10, -130)
+QUARRY_C = (940, 432, 62, 46)    # cx, cz, rx, rz
 
 CITY_XS = [490, 550, 610, 670, 730]          # streets running north-south
 CITY_ZS = [60, 120, 180, 240, 300]          # streets running east-west
-HIGHWAY = [(330, 600), (400, 560), (470, 480), (540, 400), (585, 358), (610, 336)]   # I-85
+HIGHWAY = [(0, 300), (230, 302), (360, 322), (420, 360), (470, 400), (515, 380), (540, 350), (550, 336)]   # I-85
+COUNTRY_ROAD = [(260, 480), (260, 440), (266, 400), (274, 350), (280, 302)]   # King County to I-85
+EAST_INTERSTATE = [(745, 300), (800, 302), (1023, 296)]
 RIVER = [(380, 0), (400, 150), (390, 300), (420, 420), (430, 540), (450, 660), (470, 768)]
-EAST_ROAD = [(738, 240), (790, 240), (820, 262)]
 
 HIGHWAY_K, STREET_K, ROAD_K, DIRT_K = 1, 2, 3, 4
 ROADS = (
@@ -49,15 +50,14 @@ ROADS = (
      (ROAD_K, [(0, 600), (40, 600)]),
      (ROAD_K, [(60, 530), (320, 530)]), (ROAD_K, [(60, 680), (320, 680)])] +
     [(ROAD_K, [(x, 480), (x, 730)]) for x in (80, 140, 200, 260)] +
-    [(ROAD_K, [(200, 480), (200, 300)]),
-     (DIRT_K, [(60, 322), (330, 322)]),
-     (ROAD_K, EAST_ROAD),
-     (DIRT_K, [(820, 262), (848, 286)]),                       # camp track
-     (DIRT_K, [(892, 262), (930, 300)]),                       # down to the quarry
+    [(ROAD_K, COUNTRY_ROAD),
+     (ROAD_K, [(872, 306), (868, 330)]),                       # interstate exit to the quarry
+     (DIRT_K, [(868, 330), (872, 346)]),                       # camp track
      (ROAD_K, [(738, 180), (800, 180), (840, 168), (840, 146)]),  # to the CDC gate
      (ROAD_K, [(730, 336), (750, 350), (750, 370)]),           # to Vatos
      (DIRT_K, [(750, 370), (731, 370)]),
-     (HIGHWAY_K, HIGHWAY)]
+     (HIGHWAY_K, HIGHWAY),
+     (HIGHWAY_K, EAST_INTERSTATE)]
 )
 ROAD_HALF = {HIGHWAY_K: 9.5, STREET_K: 7.5, ROAD_K: 4.5, DIRT_K: 2.5}
 
@@ -69,20 +69,21 @@ PLACES = {   # name: (x, z, label for the sketch)
     "construction": (700, 90, "Construction site (box truck)"),
     "westin": (580, 90, "Round glass hotel tower"),
     "bofa": (640, 150, "Tallest tower (gold spire)"),
-    "barricade": (608, 358, "Army barricade"),
-    "highway": (510, 440, "I-85: outbound lanes jammed"),
-    "bridge": (430, 528, "River bridge"),
+    "barricade": (548, 358, "Army barricade"),
+    "highway": (180, 300, "I-85: outbound lanes jammed"),
+    "bridge": (400, 347, "River bridge"),
     "hospital": (297, 630, "Harrison Memorial Hospital"),
     "sheriff": (220, 580, "King County Sheriff's Dept."),
     "grimes": (110, 694, "Grimes house"),
     "jones": (110, 666, "Morgan & Duane's house"),
     "park": (170, 645, "Park (bicycle girl)"),
-    "gas": (308, 580, "Gas station (opening scene)"),
-    "farm": (240, 300, "Farmhouse (Rick's horse)"),
+    "gas": (236, 438, "Gas station (opening scene)"),
+    "farm": (290, 352, "Farmhouse (Rick's horse)"),
     "vatos": (702, 370, "Vatos (nursing home)"),
-    "camp": (865, 282, "Quarry camp"),
-    "quarry": (920, 352, "Quarry lake"),
-    "graves": (885, 232, "Jim's graves"),
+    "camp": (885, 362, "Quarry camp"),
+    "quarry": (940, 432, "Quarry lake"),
+    "graves": (832, 350, "Jim's graves"),
+    "exit": (870, 312, "Interstate exit to the quarry"),
     "cdc": (840, 90, "CDC (Zone 5)"),
 }
 
@@ -668,8 +669,8 @@ class Season1:
         p.blocks[(160, y, 662)] = "iron_bars"
         P.body(p, 160, y, 663, rng)
         self.add(p, claim=False)
-        # gas station by the highway
-        s = Structure("gas station", 290, y, 564, 0, 36, 27)
+        # the lone gas station on the country road out of town
+        s = Structure("gas station", 218, y, 425, 0, 36, 27)
         s.fill(0, 0, 0, 35, 0, 26, "smooth_stone")
         s.fill(2, 1, 2, 13, 4, 11, "white_terracotta")      # store
         s.fill(3, 1, 3, 12, 3, 10, "air")
@@ -690,8 +691,9 @@ class Season1:
             s.set(34, yy, 25, "iron_bars")
         s.fill(32, 12, 25, 35, 14, 25, "red_concrete")
         self.add(s)
-        self.place_car("gas car", 315, 578, True, rng, check=False)
-        self.place_car("gas car", 309, 584, False, rng, check=False)
+        self.reserved[200:262, 405:470] = True
+        self.place_car("gas car", 243, 439, True, rng, check=False, wreck="rust")
+        self.place_car("gas car", 237, 445, False, rng, check=False, wreck="rust")
         # neighborhoods: houses along the residential streets and the cross streets
         self.place_house("Grimes house", 104, 688, "north", rng, check=False, w=11, d=9, floors=2, wall="white_concrete",
                          roof="dark_oak", burnt=False)
@@ -712,7 +714,7 @@ class Season1:
 
     def build_farm(self, rng):
         M = self.t.mat
-        fields = [(70, 336, 128, 380), (134, 336, 186, 380), (70, 388, 186, 446), (214, 392, 320, 446)]
+        fields = [(130, 330, 190, 365), (196, 330, 250, 365), (130, 372, 250, 402)]
         self.fields = fields
         for (a, b, c, d) in fields:
             self.t.surf[a:c + 1, b:d + 1] = M("farmland[moisture=7]")
@@ -724,18 +726,18 @@ class Season1:
         y = G + 1
         # pasture fence
         f = Structure("pasture fence", 0, y, 0)
-        for xx in range(214, 321):
-            f.blocks[(xx, y, 340)] = "oak_fence"
-            f.blocks[(xx, y, 384)] = "oak_fence"
-        for zz in range(340, 385):
-            f.blocks[(214, y, zz)] = "oak_fence"
-            f.blocks[(320, y, zz)] = "oak_fence"
-        del f.blocks[(214, y, 362)]
+        for xx in range(300, 376):
+            f.blocks[(xx, y, 325)] = "oak_fence"
+            f.blocks[(xx, y, 392)] = "oak_fence"
+        for zz in range(325, 393):
+            f.blocks[(300, y, zz)] = "oak_fence"
+            f.blocks[(375, y, zz)] = "oak_fence"
+        del f.blocks[(300, y, 360)]
         self.add(f, claim=False)
-        self.place_house("farmhouse", 210, 298, "west", rng, check=False, w=13, d=9, floors=2, wall="white_terracotta",
+        self.place_house("farmhouse", 284, 345, "west", rng, check=False, w=13, d=9, floors=2, wall="white_terracotta",
                          roof="dark_oak", burnt=False)
         # barn
-        s = Structure("barn", 232, y, 286, 0, 18, 26)
+        s = Structure("barn", 282, y, 398, 0, 18, 26)
         s.fill(0, 0, 0, 17, 0, 25, "coarse_dirt")
         s.fill(0, 1, 0, 17, 6, 25, "red_terracotta")
         s.fill(1, 1, 1, 16, 6, 24, "air")
@@ -749,7 +751,7 @@ class Season1:
             s.set(rng.randint(1, 16), 1, rng.randint(10, 24), "hay_block")
         s.set(2, 1, 22, P.chest("east", P.LOOT_TOOLS))
         self.add(s)
-        s = Structure("silo", 254, y, 290, 0, 7, 7)
+        s = Structure("silo", 302, y, 402, 0, 7, 7)
         for yy in range(0, 16):
             for xx in range(7):
                 for zz in range(7):
@@ -761,7 +763,7 @@ class Season1:
                 if r_ <= 3.4:
                     s.set(xx, 16 + (r_ < 2) + (r_ < 1), zz, "iron_block")
         self.add(s)
-        self.place_car("tractor", 226, 330, True, rng, kind="pickup", color="green", check=False)
+        self.place_car("tractor", 293, 384, True, rng, kind="pickup", color="green", check=False)
 
     def build_nursing(self, rng):
         y = G + 1
@@ -956,15 +958,15 @@ class Season1:
         """Jim's graves on the hillside above the camp: mounds with wooden markers."""
         s = Structure("graves", 0, 0, 0)
         for i in range(12):
-            x, z = 872 + (i % 6) * 4, 226 + (i // 6) * 5
+            x, z = 822 + (i % 6) * 4, 345 + (i // 6) * 5
             gy = G + int(self.t.h[x, z]) + 1
             s.blocks[(x, gy - 1, z)] = "coarse_dirt"
             s.blocks[(x, gy - 1, z + 1)] = "coarse_dirt"
             if i < 9:
                 s.blocks[(x, gy, z)] = "spruce_fence"
                 s.blocks[(x, gy + 1, z)] = "spruce_fence"
-        gy = G + int(self.t.h[896, 232]) + 1
-        s.blocks[(896, gy, 232)] = "spruce_trapdoor[half=bottom,facing=north]"
+        gy = G + int(self.t.h[846, 351]) + 1
+        s.blocks[(846, gy, 351)] = "spruce_trapdoor[half=bottom,facing=north]"
         self.add(s)
 
     def build_skyline_props(self, rng):
@@ -1073,8 +1075,8 @@ class Season1:
 
     def build_rural_houses(self, rng):
         # farmhouses and trailers dotted along the country roads
-        spots = [(10, 585, "south"), (25, 610, "north"), (215, 470, "west"), (186, 470, "east"), (186, 420, "east"),
-                 (360, 640, "north"), (350, 520, "east"), (520, 520, "west"), (560, 470, "south"), (470, 600, "north")]
+        spots = [(10, 585, "south"), (25, 610, "north"), (100, 290, "south"), (60, 320, "north"), (520, 520, "west"),
+                 (560, 470, "south"), (470, 600, "north"), (640, 420, "north")]
         for (x, z, f) in spots:
             self.place_house("country house", x, z, f, rng)
 

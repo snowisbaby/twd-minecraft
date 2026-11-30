@@ -14,7 +14,7 @@ show as closely as a generator can; it is not a block-for-block copy of the film
    **Generate Structures: OFF**, cheats on.
 2. Copy `dist/twd_map_datapack.zip` (and `twd_story_datapack.zip` if you're not playing the modpack)
    into the world's `datapacks/` folder, then `/reload`.
-3. Run `/function twd_map:s1/build`. A green boss bar shows progress. The build runs 463 steps, one
+3. Run `/function twd_map:s1/build`. A green boss bar shows progress. The build runs 471 steps, one
    per tick (under a minute), and says "the Season 1 map is built" at the end.
 4. `/function twd:admin/reset_me` restarts the story outside the department store in Atlanta.
 
@@ -37,25 +37,27 @@ The map covers x 0 to 1023 and z 0 to 767 (north is up). Ground level is y = -52
 | King County Sheriff's Dept. | 204-235, 566-590 | Cells, gun lockers, flagpole, cruisers |
 | Grimes house, Morgan & Duane's house | (110, 694), (110, 666) | Across the street from each other |
 | Park | 146-196, 624-670 | Gazebo, benches, the bicycle girl and her bike |
-| Gas station | 290-325, 564-590 | The opening scene: canopy, pumps, store, abandoned cars |
-| Farmhouse and fields | 60-330, 290-455 | Dry wheat, barn, silo, the pasture with Rick's horse (two horses are summoned at the end of the build) |
-| I-85 | (330, 600) to (610, 336) | Four lanes with a median barrier; the outbound lanes are jammed with abandoned cars, luggage and bodies; a bridge over the river |
-| Army barricade | around (608, 358) | Sandbags, chain-link, a watch tower, army trucks, tents, bodies at the city edge |
+| Country road | (260, 480) to I-85 at (280, 302) | Rick's route out of King County, past the gas station and the farm |
+| Gas station | 218-253, 425-451 | The opening scene: canopy, pumps, store, rusted cars, alone on the country road with nothing built near it |
+| Farmhouse | 284-292, 345-357 | Just off the country road before I-85: the house, barn, silo, wheat fields, and the pasture with Rick's horse (two horses are summoned at the end of the build) |
+| I-85 | from the west edge (0, 300) to Atlanta (550, 336) | Four lanes with a median barrier; the outbound lanes are jammed with abandoned cars, luggage and bodies; a bridge over the river |
+| Army barricade | around (548, 358) | Sandbags, chain-link, a watch tower, army trucks, tents, bodies at the city edge |
 | Atlanta | 470-750, 40-340 | 5 x 5 street grid, towers of 2 to 16 floors with ladder cores, some collapsed, parked and burnt cars, manholes, dead street lamps |
 | Department store | 558-602, 188-232 | Five floors, shop windows, fire escape to the roof, Merle's pipe, chain and blood on the roof |
 | The tank | (610, 180) | In the intersection, ringed by burnt cars |
 | Construction site | 678-722, 68-112 | Steel frame, crane, the box truck; the red sports car out front |
 | Skyline | (640, 150), (580, 90) | The tallest tower with its gold pyramid and spire; the round glass hotel tower |
 | Vatos | 680-725, 350-390 | The nursing home behind a fence, boarded windows, cars barricading the gate |
-| Quarry camp | 835-900, 255-302 | Dale's RV with the roof lookout, tents, campfire, laundry line, the group's cars, a lookout facing the city |
-| Quarry lake | centre (920, 352) | Terraced pit with the lake at the bottom |
-| Jim's graves | (885, 232) | Mounds with wooden markers on the hill above the camp |
+| Interstate and exit | east of Atlanta along z 300, exit at (870, 306) | The interstate out of Atlanta's east side; the exit road and a dirt track lead straight to the camp |
+| Quarry camp | 855-920, 335-382 | Dale's RV with the roof lookout, tents, campfire, laundry line, the group's cars, a lookout facing the city |
+| Quarry lake | centre (940, 432) | Terraced pit with the lake at the bottom |
+| Jim's graves | (832, 350) | Mounds with wooden markers next to the camp |
 | CDC (Zone 5) | 780-922, 40-148 | Concrete and dark-glass building, sealed blast doors, loading dock, fence and gate, sandbag nests, army trucks, body bags |
 
 ## Story hooks
 
 Once the map is built, Chapter 1 uses fixed spots instead of distances from the player: the camp is
-(865, 282), the CDC is at its gate (840, 150), and a restarted story begins outside the department store.
+(885, 362), the CDC is at its gate (840, 150), and a restarted story begins outside the department store.
 The story datapack defines two empty function tags (`#twd:map_site/<site>`, `#twd:map_start`) and the
 map datapack fills them in. Without the map, nothing changes.
 

@@ -120,9 +120,9 @@ def render(m, path, scale=2):
     for i, (name, (x, z, text)) in enumerate(S1.PLACES.items()):
         off = -20 if name not in ("jones", "camp", "tank", "store", "gas", "bofa") else 22
         label(x, z + off / scale, f"{i + 1}. {text}" if False else text, 15)
-    for (x, z, text) in [(185, 505, "KING COUNTY"), (610, 28, "ATLANTA"), (150, 360, "FARMLAND"),
-                         (900, 520, "THE WOODS"), (150, 120, "THE WOODS"), (420, 60, "RIVER"), (470, 560, "I-85"),
-                         (620, 700, "THE WOODS")]:
+    for (x, z, text) in [(185, 505, "KING COUNTY"), (610, 28, "ATLANTA"), (190, 315, "FARM"),
+                         (900, 520, "THE WOODS"), (150, 150, "THE WOODS"), (420, 60, "RIVER"), (110, 280, "I-85"),
+                         (620, 700, "THE WOODS"), (960, 280, "INTERSTATE")]:
         label(x, z, text, 24, True, (255, 236, 160))
     # compass and scale
     cx = 40 + W * scale - 60
@@ -187,8 +187,8 @@ def extra_files(m):
         f"execute if score #s1.done {NS} matches 1 run tp @s {sx} {G + 1} {sz} 180 0\n"
         f"execute if score #s1.done {NS} matches 1 run spawnpoint @s {sx} {G + 1} {sz}\n")
     files["functions/s1/animals.mcfunction"] = (
-        f"summon horse 262 {G + 1} 362 {{Tame:0b,Variant:1}}\n"
-        f"summon horse 280 {G + 1} 356 {{Tame:0b,Variant:3}}\n")
+        f"summon horse 330 {G + 1} 355 {{Tame:0b,Variant:1}}\n"
+        f"summon horse 350 {G + 1} 370 {{Tame:0b,Variant:3}}\n")
     files["functions/s1/help.mcfunction"] = "\n".join(
         [f"tellraw @s {json.dumps({'text': 'Season 1 map: teleport points', 'color': 'yellow'})}"] +
         [f"tellraw @s {json.dumps({'text': f'  {text}', 'color': 'gray', 'clickEvent': {'action': 'run_command', 'value': f'/function {NS}:s1/tp/{name}'}, 'hoverEvent': {'action': 'show_text', 'contents': f'/function {NS}:s1/tp/{name}'}})}"
@@ -201,7 +201,7 @@ def main():
     m = S1.Season1().plan()
     steps = m.steps()
     from core import Step
-    steps.append(Step("animals", [f"function {NS}:s1/animals"], (240, 340, 300, 380)))
+    steps.append(Step("animals", [f"function {NS}:s1/animals"], (320, 345, 360, 380)))
     files = write_datapack(OUT, NS, "s1", steps, extra_files(m), "the Season 1 map")
     if OUT.exists():
         shutil.rmtree(OUT)
