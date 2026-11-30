@@ -3,8 +3,7 @@
 
 Reads:
   data/model/            Emma's data model (events, characters, choice points, options, effects, scenes)
-  data/names.csv         show character -> original character (nothing with a show name ships)
-  data/terms.csv         show places and groups -> original names
+  data/characters.csv    show characters: short name (as the data model writes it), full name, NPC name tag
   data/chapters/*.json   how each chapter plays in Minecraft: beats, triggers, quests, rewards
 
 Writes (all generated, do not edit by hand):
@@ -13,8 +12,6 @@ Writes (all generated, do not edit by hand):
   pack/overrides/config/ftbquests/quests/       the FTB Quests chapters
   pack/overrides/resourcepacks/twd_resources/   copy of resourcepack/twd_resources
   dist/                                         zips: datapack, resource pack, CurseForge import
-
-Then checks that no show character name or show-specific term appears anywhere in what it wrote.
 
 Run: python3 tools/build.py   (Python 3.8+, no extra packages)
 """
@@ -52,37 +49,7 @@ def game(name):
     return rows(MODEL / "content" / "game" / name)
 
 
-NAMES = {r["show"]: r for r in rows(ROOT / "data" / "names.csv")}
-TERMS = rows(ROOT / "data" / "terms.csv")
-
-
-def build_renamer():
-    """One regex over every show name and term, longest first, so 'Rick Grimes' wins over 'Rick'."""
-    table = {}
-    for r in NAMES.values():
-        full_new = r["display"]
-        first_new = r["first"]
-        table[r["show"]] = r.get("text") or (first_new if r["last"] else full_new)
-        if r["show_full"] and r["show_full"] != r["show"]:
-            table[r["show_full"]] = full_new
-            parts = r["show_full"].split()
-            if len(parts) == 2 and parts[0] == r["show"] and r["last"]:
-                table.setdefault(parts[1], r["last"])  # surname alone
-    for t in TERMS:
-        table[t["show_term"]] = t["replacement"]
-    keys = sorted(table, key=len, reverse=True)
-    pat = re.compile(r"(?P<art>\b[Tt]he )?(?<![\w-])(?P<k>" + "|".join(re.escape(k) for k in keys) + r")(?![\w-])")
-
-    def sub(m):
-        art, rep = m.group("art") or "", table[m.group("k")]
-        if rep.lower().startswith("the "):
-            lead = art[:-1] if art else rep[:3]
-            return lead + rep[3:]
-        return art + rep
-    return lambda s: pat.sub(sub, s), table
-
-
-RENAME, RENAME_TABLE = build_renamer()
+NAMES = {r["name"]: r for r in rows(ROOT / "data" / "characters.csv")}
 
 
 def display(show_name):
@@ -90,9 +57,8 @@ def display(show_name):
 
 
 def npc_id(show_name):
-    """Internal id from the ORIGINAL first name, so no show name appears in file paths."""
-    first = NAMES[show_name]["first"].split()[-1]
-    return re.sub(r"[^a-z0-9]", "", first.lower())
+    """Internal id for file paths, tags and scoreboards: the short name, lowercase letters and digits."""
+    return re.sub(r"[^a-z0-9]", "", show_name.lower())
 
 
 def hexid(*parts):
@@ -179,7 +145,7 @@ def fill(text, leader="Rick"):
     text = text.replace("{leader}", leader)
     # {if:cond|yes|no}: no runtime state for these yet, so take the 'yes' branch
     text = re.sub(r"\{if:[^|}]*\|([^|}]*)\|[^}]*\}", r"\1", text)
-    return RENAME(text)
+    return text
 
 
 # ---------- chapter compiler ----------
@@ -223,11 +189,11 @@ class Chapter:
                 out.append(n)
         for n in out:
             if n not in NAMES:
-                sys.exit(f"{self.id}: no original name for '{n}' in data/names.csv")
+                sys.exit(f"{self.id}: '{n}' is not in data/characters.csv")
         return out
 
     def obj(self, cp):
-        """Scoreboard for a choice, by number, so no show names end up in objective names."""
+        """Scoreboard for a choice, by number (objective names are limited to 16 characters)."""
         return f"twd.{self.id}c{self.choice_ids[cp]}"
 
     def opath(self, cp, opt):
@@ -260,7 +226,7 @@ class Chapter:
             inter = "{width:0.9f,height:2.0f,response:1b,Tags:[\"twd.npc\",\"twd.npc.%s\",\"twd.talk.%s\"]}" % (nid, nid)
             pos = f"execute at @s positioned ~{dx} ~ ~{dz} positioned over motion_blocking_no_leaves run"
             self.f(f"npc/spawn/{nid}", [
-                f"# {display(show)} ({RENAME(NAMES[show]['echoes'])})",
+                f"# {display(show)} ({NAMES[show]['role']})",
                 f"kill @e[tag=twd.npc.{nid}]",
                 f"{pos} summon minecraft:villager ~ ~ ~ {villager}",
                 f"{pos} summon minecraft:interaction ~ ~ ~ {inter}",
@@ -332,7 +298,7 @@ class Chapter:
             for a in b["do"]:
                 if a.startswith("site:"):
                     _, site, dx, dz = a.split(":")
-                    label = {"camp": "the quarry camp", "cdc": "the disease center"}.get(site, site)
+                    label = {"camp": "the quarry camp", "cdc": "the CDC"}.get(site, site)
                     path = f"site/{site}/set_{dx}_{dz}".replace("-", "m")
                     self.f(path, [
                         f"execute store result score @s twd.{site}.x run data get entity @s Pos[0]",
@@ -343,7 +309,7 @@ class Chapter:
                     ])
             # compass and message, one per site
         for site in self.sites:
-            label = {"camp": "the quarry camp", "cdc": "the disease center"}.get(site, site)
+            label = {"camp": "the quarry camp", "cdc": "the CDC"}.get(site, site)
             name = json.dumps(json.dumps({"text": "Compass: " + label, "italic": False}))
             self.f(f"site/{site}/compass", [
                 "summon minecraft:item ~ ~1 ~ {PickupDelay:0s,Tags:[\"twd.newitem\"],Item:{id:\"minecraft:compass\",Count:1b,"
@@ -732,31 +698,6 @@ def build_all():
     return chapters
 
 
-# ---------- checks ----------
-
-def leak_check():
-    """No show character name or show-specific term may appear in anything that ships."""
-    words = set()
-    for r in NAMES.values():
-        words.add(r["show"])
-        words.update(r["show_full"].split())
-    words.update(t["show_term"] for t in TERMS)
-    words -= {"the", "The"}
-    pat = re.compile(r"(?<![\w-])(" + "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True)) + r")(?![\w-])")
-    pat_ci = re.compile(r"(?<![a-z])(" + "|".join(re.escape(w.lower()) for w in sorted(words, key=len, reverse=True) if len(w) > 3) + r")(?![a-z])")
-    problems = []
-    for base in (OUT_DP, OUT_PACK, ROOT / "resourcepack"):
-        for p in base.rglob("*"):
-            if p.is_file() and p.suffix in (".mcfunction", ".json", ".snbt", ".txt", ".mcmeta", ".properties", ".lang"):
-                rel = str(p.relative_to(base))
-                for m in pat_ci.finditer(rel):
-                    problems.append(f"{p.relative_to(ROOT)}: file path contains '{m.group(1)}'")
-                for ln, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-                    for m in pat.finditer(line):
-                        problems.append(f"{p.relative_to(ROOT)}:{ln}: '{m.group(1)}'")
-    return problems
-
-
 def zip_dir(src, dst, prefix=""):
     with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(src.rglob("*")):
@@ -779,11 +720,6 @@ def package():
 
 if __name__ == "__main__":
     chs = build_all()
-    leaks = leak_check()
-    if leaks:
-        print("Show names found in generated files:")
-        print("\n".join(leaks[:50]))
-        sys.exit(1)
     package()
     n = sum(len(c.files) for c in chs)
-    print(f"Built {len(chs)} chapter(s), {n} functions; no show names in the output. Zips are in dist/.")
+    print(f"Built {len(chs)} chapter(s), {n} functions. Zips are in dist/.")

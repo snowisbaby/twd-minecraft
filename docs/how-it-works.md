@@ -29,7 +29,7 @@
 |---|---|
 | arrivals.csv intro | the opening narration |
 | choice_points.csv setup + options.csv | the choice an NPC puts to you, with clickable options; the option's "why" is the hover text |
-| effects.csv trust rows | trust scoreboards ("Boone Tull will remember that.") |
+| effects.csv trust rows | trust scoreboards ("Merle Dixon will remember that.") |
 | effects.csv event / survive rows | made deterministic per option with `flags` in the chapter file (`missing:<event>`, `lives:<name>`, `dies:<name>`) |
 | scenes.csv | narration after each beat. The build works out which variant fits each combination of earlier choices and writes one line per case |
 | outcomes.csv hurt line | what you read if you get caught in a blast or overrun |
@@ -58,8 +58,10 @@ Actions: `title`, `intro`, `scene:<event>`, `spawn:<show name>`, `despawn:<show 
 `site:<name>:<dx>:<dz>` (sets a location relative to the player and hands them a compass),
 `countdown:<site>:<ticks>:<radius>`, `chapter_complete`.
 
-Characters are always written by their show name in the chapter file (so they match the data model) and
-are renamed during the build. Write `say:` lines with the original names.
+Characters are written by their short show name in the chapter file, the same way the data model writes
+them (`Rick`, `T-Dog`, `Jenner`). Each one needs a row in `data/characters.csv`, which gives the name tag
+shown over the NPC (`Rick Grimes`, `Dr. Edwin Jenner`). Scene text, quests and dialogue use the show's
+names as they are.
 
 ## Known limits of this first version
 
