@@ -339,6 +339,7 @@ class Chapter:
                         f"execute store result score @s twd.{site}.z run data get entity @s Pos[2]",
                         f"scoreboard players add @s twd.{site}.x {dx}",
                         f"scoreboard players add @s twd.{site}.z {dz}",
+                        f"function #{NS}:map_site/{site}",   # a built map moves the site onto its fixed spot
                         f"function {self.fn(f'site/{site}/compass')}",
                     ])
             # compass and message, one per site
@@ -680,7 +681,7 @@ def build_all():
     files["functions/player/init.mcfunction"] = "\n".join(
         ["scoreboard players set @s twd.ch 1", "scoreboard players set @s twd.stage 0", "scoreboard players set @s twd.sub 0",
          "scoreboard players set @s twd.pending 0", "scoreboard players set @s twd.timer 0", "scoreboard players enable @s twd.pick"] +
-        [f"function {NS}:{c.id}/init" for c in chapters]) + "\n"
+        [f"function {NS}:{c.id}/init" for c in chapters] + [f"function #{NS}:map_start"]) + "\n"
     files["functions/player/pick.mcfunction"] = "\n".join(
         [f"function {NS}:{c.id}/choice/dispatch" for c in chapters] +
         ["scoreboard players set @s twd.pick 0", "scoreboard players enable @s twd.pick"]) + "\n"
@@ -711,6 +712,13 @@ def build_all():
     tags.mkdir(parents=True, exist_ok=True)
     (tags / "load.json").write_text(json.dumps({"values": [f"{NS}:load"]}) + "\n")
     (tags / "tick.json").write_text(json.dumps({"values": [f"{NS}:tick"]}) + "\n")
+    # empty hooks the map datapacks (tools/mapgen) add to: story sites and the start point on a built map
+    mt = OUT_DP / "data" / NS / "tags" / "functions"
+    (mt / "map_site").mkdir(parents=True, exist_ok=True)
+    for c in chapters:
+        for s in c.sites:
+            (mt / "map_site" / f"{s}.json").write_text(json.dumps({"values": []}) + "\n")
+    (mt / "map_start.json").write_text(json.dumps({"values": []}) + "\n")
     (OUT_DP / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT_DATA,
         "description": "After the Turn: story, NPCs and quests (generated)"}}, indent=2) + "\n")
 
