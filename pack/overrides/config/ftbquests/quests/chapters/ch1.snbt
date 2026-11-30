@@ -24,7 +24,7 @@
 		}
 		{
 			dependencies: ["4783353095580A24"]
-			description: ["Someone is yelling at you from across the street. Talk to Danny before the walkers close in."]
+			description: ["Someone is yelling at you from across the street. Talk to Glenn before the walkers close in."]
 			id: "4D0A92AA9FB115FC"
 			rewards: [
 				{ count: 1, id: "20459FABD0BD5E25", item: { Count: 1b, id: "minecraft:leather_chestplate" }, type: "item" }
@@ -38,7 +38,7 @@
 		}
 		{
 			dependencies: ["4D0A92AA9FB115FC"]
-			description: ["Boone has a gun and a temper. Talk to him, and decide what you do."]
+			description: ["Merle has a gun and a temper. Talk to him, and decide what you do."]
 			id: "59D100C3D2652C35"
 			rewards: [
 				{ count: 1, id: "AF1D7319DB5F507D", item: { Count: 1b, id: "minecraft:iron_axe" }, type: "item" }
@@ -66,7 +66,7 @@
 		}
 		{
 			dependencies: ["C53CF201693B048B"]
-			description: ["Wade runs this camp, and everybody here pulls their weight. Bring in light, food and a real weapon, and set up a fire."]
+			description: ["Shane runs this camp, and everybody here pulls their weight. Bring in light, food and a real weapon, and set up a fire."]
 			id: "80E6DE5CB0BDBAFD"
 			rewards: [
 				{ count: 1, id: "416B39A4394D12F5", item: { Count: 1b, id: "minecraft:shield" }, type: "item" }
@@ -84,7 +84,7 @@
 		}
 		{
 			dependencies: ["80E6DE5CB0BDBAFD"]
-			description: ["Walt keeps watch from the roof of his RV. Talk to him about tonight."]
+			description: ["Dale keeps watch from the roof of his RV. Talk to him about tonight."]
 			id: "BF82F5E47BAE77D0"
 			rewards: [
 				{ count: 16, id: "E060B1EA53DF7147", item: { Count: 1b, id: "minecraft:torch" }, type: "item" }
@@ -112,7 +112,7 @@
 		}
 		{
 			dependencies: ["D8A8CD2F59466D56"]
-			description: ["Hector is taking his family to look for relatives in Birmingham. Say goodbye."]
+			description: ["Morales is taking his family to look for relatives in Birmingham. Say goodbye."]
 			id: "D5784572EC6E6B9D"
 			rewards: [
 				{ count: 1, id: "85AD6232EF5D49C2", item: { Count: 1b, id: "minecraft:map" }, type: "item" }
@@ -126,7 +126,7 @@
 		}
 		{
 			dependencies: ["D5784572EC6E6B9D"]
-			description: ["Earl's bite is getting worse and the quarry isn't safe. Talk to Cole."]
+			description: ["Jim's bite is getting worse and the quarry isn't safe. Talk to Rick."]
 			id: "BF27BEE3C2C17F0B"
 			rewards: [
 				{ count: 16, id: "5FC92BE695527365", item: { Count: 1b, id: "minecraft:arrow" }, type: "item" }
@@ -140,7 +140,7 @@
 		}
 		{
 			dependencies: ["BF27BEE3C2C17F0B"]
-			description: ["Get the group to the disease center. The coordinates are in chat."]
+			description: ["Get the group to the CDC. The coordinates are in chat."]
 			id: "8561B16F0134613B"
 			rewards: [
 				{ count: 1, id: "FF5544AF0B1D2A03", item: { Count: 1b, id: "minecraft:potion", tag: {Potion:"minecraft:healing"} }, type: "item" }
@@ -148,13 +148,13 @@
 			tasks: [
 				{ advancement: "twd:ch1/b9", criterion: "", id: "E8794ED03976A057", type: "advancement" }
 			]
-			title: "The Disease Center"
+			title: "The CDC"
 			x: 4.0d
 			y: 2.0d
 		}
 		{
 			dependencies: ["8561B16F0134613B"]
-			description: ["Dr. Halvorsen has sealed the doors. Talk to him, and decide what you do before the building burns."]
+			description: ["Dr. Jenner has sealed the doors. Talk to him, and decide what you do before the building burns."]
 			id: "D8E77F3877F159F6"
 			rewards: [
 			]
@@ -167,7 +167,7 @@
 		}
 		{
 			dependencies: ["D8E77F3877F159F6"]
-			description: ["Get at least 48 blocks from the disease center before the countdown ends."]
+			description: ["Get at least 48 blocks from the CDC before the countdown ends."]
 			id: "B0A0839E86F11C49"
 			rewards: [
 				{ count: 1, id: "C1F8DF02CA8FE9CD", item: { Count: 1b, id: "minecraft:iron_sword" }, type: "item" }

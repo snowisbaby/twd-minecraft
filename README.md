@@ -1,20 +1,19 @@
 # After the Turn (working title)
 
-A Minecraft 1.20.1 Forge modpack for CurseForge: a survival story inspired by AMC's The Walking Dead.
-You play a survivor who joins a group of original characters. The NPCs talk to you, give you choices,
-remember what you did, and a quest book walks you through the story chapter by chapter.
+A Minecraft 1.20.1 Forge modpack: a private, full replica of AMC's The Walking Dead as a survival story.
+You play a survivor who joins Rick's group. The NPCs talk to you, give you choices, remember what you
+did, and a quest book walks you through the story chapter by chapter. It is for private play only and
+is not published on CurseForge.
 
 The story comes from the TWD data model (`data/model/`): its events, choice points, options, effects and
-scene texts. Every show name is swapped for an original character or place (`data/names.csv`,
-`data/terms.csv`) before anything ships, and the build fails if a show name gets through.
+scene texts, with the show's characters, places and groups under their own names.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
 | `data/model/` | The data model (copied from `twd-model.zip`): events, characters, choices, scenes |
-| `data/names.csv` | Show character to original character, with the archetype each one echoes |
-| `data/terms.csv` | Show places and groups to original names |
+| `data/characters.csv` | Show characters: the short name the data model uses, full name, NPC name tag and role |
 | `data/chapters/ch1.json` | How Chapter 1 plays in Minecraft: beats, triggers, quests, rewards |
 | `tools/build.py` | Generates the datapack, quest book and zips from the files above |
 | `tools/check.py` | Static checks on what the build generated |
@@ -24,7 +23,7 @@ scene texts. Every show name is swapped for an original character or place (`dat
 | `resourcepack/twd_resources/` | The resource pack source |
 | `docs/mods.md` | The mod list |
 | `docs/how-it-works.md` | How the story engine works and how to write a new chapter |
-| `docs/textures.md`, `tools/textures.py`, `skins/` | The original textures and character skins, and the script that draws them |
+| `docs/textures.md`, `tools/textures.py`, `skins/` | The textures and character skins (`skins/rick_grimes.png` and so on), and the script that draws them |
 
 ## Build
 
@@ -59,7 +58,7 @@ Admin commands:
 - `/function twd:admin/reset_me` starts the story over
 - `/function twd:admin/skip_beat` skips the current step
 - `/function twd:admin/site_camp_here` and `site_cdc_here` move a story location to where you stand
-  (use them once the camp and disease center are built as real structures)
+  (use them once the camp and the CDC are built as real structures)
 
 ## Status
 
