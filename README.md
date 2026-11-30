@@ -18,7 +18,7 @@ scene texts. Every show name is swapped for an original character or place (`dat
 | `data/chapters/ch1.json` | How Chapter 1 plays in Minecraft: beats, triggers, quests, rewards |
 | `tools/build.py` | Generates the datapack, quest book and zips from the files above |
 | `tools/check.py` | Static checks on what the build generated |
-| `tools/mapgen/` | The map generator: builds an explorable Season 1 county in a superflat world (`docs/maps/season1.md`) |
+| `tools/mapgen/` | The map generator: builds a private replica of the Season 1 world in a superflat world (`docs/maps/season1.md`) |
 | `pack/manifest.json` | CurseForge pack manifest (mods get added in the CurseForge app) |
 | `pack/overrides/` | Everything that ships inside the pack: configs, the generated datapack, quests, resource pack |
 | `resourcepack/twd_resources/` | The resource pack source |
