@@ -98,7 +98,7 @@ def render(m, path, scale=2):
     dr = ImageDraw.Draw(canvas)
     font = lambda sz, bold=False: ImageFont.truetype(
         "/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if bold else ""), sz)
-    dr.text((40, 20), "Season 1 map (generated): King County, I-85, Atlanta, the quarry, the CDC", fill=(235, 235, 235), font=font(30, True))
+    dr.text((40, 20), "Season 1 map (generated): Newnan, I-85, Atlanta, the quarry camp, the CDC", fill=(235, 235, 235), font=font(30, True))
     # coordinate ticks
     for x in range(0, W + 1, 128):
         dr.line([(40 + x * scale, 80 + D * scale), (40 + x * scale, 88 + D * scale)], fill=(200, 200, 200), width=2)
@@ -120,9 +120,9 @@ def render(m, path, scale=2):
     for i, (name, (x, z, text)) in enumerate(S1.PLACES.items()):
         off = -20 if name not in ("jones", "camp", "tank", "store", "gas", "bofa") else 22
         label(x, z + off / scale, f"{i + 1}. {text}" if False else text, 15)
-    for (x, z, text) in [(185, 505, "KING COUNTY"), (610, 28, "ATLANTA"), (190, 315, "FARM"),
-                         (900, 520, "THE WOODS"), (150, 150, "THE WOODS"), (420, 60, "RIVER"), (110, 280, "I-85"),
-                         (620, 700, "THE WOODS"), (960, 280, "INTERSTATE")]:
+    for (x, z, text) in [(205, 770, "KING COUNTY (NEWNAN)"), (610, 355, "DOWNTOWN ATLANTA"), (620, 885, "FARM"),
+                         (900, 450, "THE WOODS"), (120, 420, "THE WOODS"), (210, 60, "CHATTAHOOCHEE"), (430, 800, "I-85"),
+                         (880, 900, "THE WOODS"), (520, 110, "INTERSTATE")]:
         label(x, z, text, 24, True, (255, 236, 160))
     # compass and scale
     cx = 40 + W * scale - 60
@@ -176,7 +176,7 @@ def extra_files(m):
             f"tellraw @s {json.dumps({'text': text, 'color': 'gray'})}\n")
     sx, sz, _ = S1.PLACES["start"]
     camp = S1.PLACES["camp"]
-    cdc = (840, 150)
+    cdc = (860, 210)
     files["functions/s1/site/camp.mcfunction"] = "\n".join([
         f"execute if score #s1.done {NS} matches 1 run scoreboard players set @s twd.camp.x {camp[0]}",
         f"execute if score #s1.done {NS} matches 1 run scoreboard players set @s twd.camp.z {camp[1]}"]) + "\n"
@@ -187,8 +187,8 @@ def extra_files(m):
         f"execute if score #s1.done {NS} matches 1 run tp @s {sx} {G + 1} {sz} 180 0\n"
         f"execute if score #s1.done {NS} matches 1 run spawnpoint @s {sx} {G + 1} {sz}\n")
     files["functions/s1/animals.mcfunction"] = (
-        f"summon horse 330 {G + 1} 355 {{Tame:0b,Variant:1}}\n"
-        f"summon horse 350 {G + 1} 370 {{Tame:0b,Variant:3}}\n")
+        f"summon horse 600 {G + 1} 755 {{Tame:0b,Variant:1}}\n"
+        f"summon horse 620 {G + 1} 770 {{Tame:0b,Variant:3}}\n")
     files["functions/s1/help.mcfunction"] = "\n".join(
         [f"tellraw @s {json.dumps({'text': 'Season 1 map: teleport points', 'color': 'yellow'})}"] +
         [f"tellraw @s {json.dumps({'text': f'  {text}', 'color': 'gray', 'clickEvent': {'action': 'run_command', 'value': f'/function {NS}:s1/tp/{name}'}, 'hoverEvent': {'action': 'show_text', 'contents': f'/function {NS}:s1/tp/{name}'}})}"
@@ -201,7 +201,7 @@ def main():
     m = S1.Season1().plan()
     steps = m.steps()
     from core import Step
-    steps.append(Step("animals", [f"function {NS}:s1/animals"], (320, 345, 360, 380)))
+    steps.append(Step("animals", [f"function {NS}:s1/animals"], (590, 745, 630, 780)))
     files = write_datapack(OUT, NS, "s1", steps, extra_files(m), "the Season 1 map")
     if OUT.exists():
         shutil.rmtree(OUT)

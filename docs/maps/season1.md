@@ -14,7 +14,7 @@ show as closely as a generator can; it is not a block-for-block copy of the film
    **Generate Structures: OFF**, cheats on.
 2. Copy `dist/twd_map_datapack.zip` (and `twd_story_datapack.zip` if you're not playing the modpack)
    into the world's `datapacks/` folder, then `/reload`.
-3. Run `/function twd_map:s1/build`. A green boss bar shows progress. The build runs 471 steps, one
+3. Run `/function twd_map:s1/build`. A green boss bar shows progress. The build runs 594 steps, one
    per tick (under a minute), and says "the Season 1 map is built" at the end.
 4. `/function twd:admin/reset_me` restarts the story outside the department store in Atlanta.
 
@@ -28,36 +28,37 @@ Mob spawning and block drops are off while it builds and come back on at the end
 
 ## Layout
 
-The map covers x 0 to 1023 and z 0 to 767 (north is up). Ground level is y = -52.
+The map covers x 0 to 1023 and z 0 to 1023 (north is up). Ground level is y = -52. It follows the real
+geography of Rick's trip: Newnan in the south-west, I-85 north-east into downtown Atlanta, the quarry camp
+to the north-west and the CDC to the north-east, with the Chattahoochee down the west side.
 
 | Place | Where (x, z) | What's there |
 |---|---|---|
-| King County | 40-330, 470-740 | Main street, about 90 houses (some burnt), patrol cars |
-| Harrison Memorial Hospital | 272-322, 610-640 | Three floors, chained front doors with the "DON'T OPEN DEAD INSIDE" sign, bodies under sheets out back, ambulances |
-| King County Sheriff's Dept. | 204-235, 566-590 | Cells, gun lockers, flagpole, cruisers |
-| Grimes house, Morgan & Duane's house | (110, 694), (110, 666) | Across the street from each other |
-| Park | 146-196, 624-670 | Gazebo, benches, the bicycle girl and her bike |
-| Country road | (260, 480) to I-85 at (280, 302) | Rick's route out of King County, past the gas station and the farm |
-| Gas station | 218-253, 425-451 | The opening scene: canopy, pumps, store, rusted cars, alone on the country road with nothing built near it |
-| Farmhouse | 284-292, 345-357 | Just off the country road before I-85: the house, barn, silo, wheat fields, and the pasture with Rick's horse (two horses are summoned at the end of the build) |
-| I-85 | from the west edge (0, 300) to Atlanta (550, 336) | Four lanes with a median barrier; the outbound lanes are jammed with abandoned cars, luggage and bodies; a bridge over the river |
-| Army barricade | around (548, 358) | Sandbags, chain-link, a watch tower, army trucks, tents, bodies at the city edge |
-| Atlanta | 470-750, 40-340 | 5 x 5 street grid, towers of 2 to 16 floors with ladder cores, some collapsed, parked and burnt cars, manholes, dead street lamps |
-| Department store | 558-602, 188-232 | Five floors, shop windows, fire escape to the roof, Merle's pipe, chain and blood on the roof |
-| The tank | (610, 180) | In the intersection, ringed by burnt cars |
-| Construction site | 678-722, 68-112 | Steel frame, crane, the box truck; the red sports car out front |
-| Skyline | (640, 150), (580, 90) | The tallest tower with its gold pyramid and spire; the round glass hotel tower |
-| Vatos | 680-725, 350-390 | The nursing home behind a fence, boarded windows, cars barricading the gate |
-| Interstate and exit | east of Atlanta along z 300, exit at (870, 306) | The interstate out of Atlanta's east side; the exit road and a dirt track lead straight to the camp |
-| Quarry camp | 855-920, 335-382 | Dale's RV with the roof lookout, tents, campfire, laundry line, the group's cars, a lookout facing the city |
-| Quarry lake | centre (940, 432) | Terraced pit with the lake at the bottom |
-| Jim's graves | (832, 350) | Mounds with wooden markers next to the camp |
-| CDC (Zone 5) | 780-922, 40-148 | Concrete and dark-glass building, sealed blast doors, loading dock, fence and gate, sandbag nests, army trucks, body bags |
+| King County (Newnan) | 60-350, 740-1010 | Main street, about 90 houses (some burnt), patrol cars |
+| Harrison Memorial Hospital | 292-342, 880-910 | Three floors, chained front doors with the "DON'T OPEN DEAD INSIDE" sign, bodies under sheets out back, ambulances |
+| King County Sheriff's Dept. | 224-255, 836-860 | Cells, gun lockers, flagpole, cruisers |
+| Grimes house, Morgan & Duane's house | (130, 964), (130, 936) | Across the street from each other |
+| Park | 166-216, 894-941 | Gazebo, benches, the bicycle girl and her bike |
+| I-85 | (350, 870) to downtown (610, 666) | Starts at the end of Newnan's main street. Four lanes with a median barrier; the outbound lanes are jammed with abandoned cars, luggage and bodies |
+| Gas station | 410-445, 850-876 | The opening scene, just off I-85 and alone: canopy, pumps, store, rusted cars, nothing built near it |
+| Farm | 530-680, 730-872 | Further up I-85 on the right: farmhouse, barn, silo, wheat fields, and the pasture with Rick's horse (two horses are summoned at the end of the build) |
+| Army barricade | around (608, 688) | Sandbags, chain-link, a watch tower, army trucks, tents, bodies where I-85 meets downtown |
+| Downtown Atlanta | 470-750, 370-670 | 5 x 5 street grid, towers of 2 to 16 floors with ladder cores, some collapsed, parked and burnt cars, manholes, dead street lamps |
+| Department store | 558-602, 518-562 | Five floors, shop windows, fire escape to the roof, Merle's pipe, chain and blood on the roof |
+| The tank | (610, 510) | In the intersection, ringed by burnt cars |
+| Construction site | 678-722, 398-442 | Steel frame, crane, the box truck; the red sports car out front |
+| Skyline | (640, 480), (580, 420) | The tallest tower with its gold pyramid and spire; the round glass hotel tower |
+| Vatos | 680-725, 680-720 | The nursing home just south-east of downtown, behind a fence, boarded windows, cars barricading the gate |
+| Interstate north and exit | (490, 375) north to the map edge, exit at (470, 240) | Out of downtown to the north-west; the exit road and a dirt track lead straight to the camp |
+| Quarry camp | 380-445, 190-237 | Dale's RV with the roof lookout, tents, campfire, laundry line, the group's cars, a lookout |
+| Quarry lake | centre (360, 300) | Terraced pit with the lake at the bottom, below the camp |
+| Jim's graves | (400, 175) | Mounds with wooden markers just north of the camp |
+| CDC (Zone 5) | 800-942, 100-208 | North-east of downtown up its own road: concrete and dark-glass building, sealed blast doors, loading dock, fence and gate, sandbag nests, army trucks, body bags |
 
 ## Story hooks
 
 Once the map is built, Chapter 1 uses fixed spots instead of distances from the player: the camp is
-(885, 362), the CDC is at its gate (840, 150), and a restarted story begins outside the department store.
+(410, 217), the CDC is at its gate (860, 210), and a restarted story begins outside the department store.
 The story datapack defines two empty function tags (`#twd:map_site/<site>`, `#twd:map_start`) and the
 map datapack fills them in. Without the map, nothing changes.
 

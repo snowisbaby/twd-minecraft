@@ -1,10 +1,11 @@
-"""Season 1 map: King County, I-85 and Atlanta, as in the show (a private fan replica).
+"""Season 1 map: Newnan/King County, I-85 and Atlanta, as in the show (a private fan replica).
 
-World layout (x east, z south), 1024 x 768 blocks from (0, 0). Ground level y = -52 (grass on top).
-King County (Harrison Memorial, the sheriff's department, the Grimes and Jones houses, the park, the gas
-station) sits south-west. Rick's route runs up a country road past the lone gas station and the farmhouse
-with the horse, then along I-85, whose outbound lanes are jammed, into Atlanta (department store, tank, construction site, Vatos). The quarry camp overlooks the city from the
-east and the CDC is on the city's north-east edge.
+World layout (x east, z south), 1024 x 1024 blocks from (0, 0). Ground level y = -52 (grass on top).
+Follows the real geography Rick travels: King County (Harrison Memorial, the sheriff's department, the
+Grimes and Jones houses, the park) in the south-west; I-85 runs north-east past the lone gas station and
+the farm with the horse into downtown Atlanta (department store, tank, construction site, Vatos). North of
+downtown the road splits: an interstate north-west to the quarry camp exit, and a road north-east to the CDC.
+The Chattahoochee runs down the west side.
 """
 import math
 import random
@@ -14,7 +15,7 @@ import props as P
 from core import (Terrain, Structure, Step, TILE, value_noise, box_blur, polyline_field, point_along,
                   polyline_length, fill_cmd)
 
-W, D, G = 1024, 768, -52
+W, D, G = 1024, 1024, -52
 SEED = 1951
 
 # zone ids (foliage rules)
@@ -22,69 +23,67 @@ RURAL, WOODS, CITY, TOWN, FARM, QUARRY, CDC, CAMP, SHORE, PARK = range(10)
 
 # ---------- layout ----------
 
-CITY_R = (470, 40, 750, 340)
-TOWN_R = (40, 470, 330, 740)
-FARM_R = (125, 320, 380, 425)
-CDC_AREA = (780, 40, 922, 148)
-CDC_OFF = (60, 10)                 # the CDC, camp, Vatos and barricade builders are written at these offsets
-CAMP_AREA = (855, 335, 920, 382)
-CAMP_OFF = (90, 20)
-NURSING = (680, 350, 725, 390)
+CITY_R = (470, 370, 750, 670)
+TOWN_R = (60, 740, 350, 1010)
+TOWN_OFF = (20, 270)               # King County's builder is written at these offsets
+FARM_R = (520, 725, 690, 880)
+CDC_AREA = (800, 100, 942, 208)
+CDC_OFF = (80, 70)                 # the CDC, camp, Vatos and barricade builders are written at these offsets
+CAMP_AREA = (380, 190, 445, 237)
+CAMP_OFF = (-385, -125)
+NURSING = (680, 680, 725, 720)
 NURSING_OLD = (690, 250, 735, 290)
-NURSING_OFF = (-10, 100)
-CHECKPOINT_OFF = (10, -130)
-QUARRY_C = (940, 432, 62, 46)    # cx, cz, rx, rz
+NURSING_OFF = (-10, 430)
+CHECKPOINT_OFF = (70, 200)
+QUARRY_C = (360, 300, 62, 46)    # cx, cz, rx, rz
 
 CITY_XS = [490, 550, 610, 670, 730]          # streets running north-south
-CITY_ZS = [60, 120, 180, 240, 300]          # streets running east-west
-HIGHWAY = [(0, 300), (230, 302), (360, 322), (420, 360), (470, 400), (515, 380), (540, 350), (550, 336)]   # I-85
-COUNTRY_ROAD = [(260, 480), (260, 440), (266, 400), (274, 350), (280, 302)]   # King County to I-85
-EAST_INTERSTATE = [(745, 300), (800, 302), (1023, 296)]
-RIVER = [(380, 0), (400, 150), (390, 300), (420, 420), (430, 540), (450, 660), (470, 768)]
+CITY_ZS = [390, 450, 510, 570, 630]          # streets running east-west
+HIGHWAY = [(350, 870), (400, 840), (470, 780), (540, 720), (585, 692), (610, 666)]   # I-85, Newnan to downtown
+NORTH_INTERSTATE = [(490, 375), (484, 300), (472, 200), (478, 0)]                   # out of downtown to the north-west
+RIVER = [(200, 0), (240, 200), (220, 380), (160, 520), (80, 640), (15, 720), (0, 760)]   # the Chattahoochee
 
 HIGHWAY_K, STREET_K, ROAD_K, DIRT_K = 1, 2, 3, 4
 ROADS = (
-    [(STREET_K, [(x, 45), (x, 336)]) for x in CITY_XS] +
+    [(STREET_K, [(x, 375), (x, 666)]) for x in CITY_XS] +
     [(STREET_K, [(475, z), (745, z)]) for z in CITY_ZS] +
-    [(STREET_K, [(40, 600), (330, 600)]),                    # town main street
-     (ROAD_K, [(0, 600), (40, 600)]),
-     (ROAD_K, [(60, 530), (320, 530)]), (ROAD_K, [(60, 680), (320, 680)])] +
-    [(ROAD_K, [(x, 480), (x, 730)]) for x in (80, 140, 200, 260)] +
-    [(ROAD_K, COUNTRY_ROAD),
-     (ROAD_K, [(872, 306), (868, 330)]),                       # interstate exit to the quarry
-     (DIRT_K, [(868, 330), (872, 346)]),                       # camp track
-     (ROAD_K, [(738, 180), (800, 180), (840, 168), (840, 146)]),  # to the CDC gate
-     (ROAD_K, [(730, 336), (750, 350), (750, 370)]),           # to Vatos
-     (DIRT_K, [(750, 370), (731, 370)]),
+    [(STREET_K, [(60, 870), (350, 870)]),                    # King County main street
+     (ROAD_K, [(0, 870), (60, 870)]),
+     (ROAD_K, [(80, 800), (340, 800)]), (ROAD_K, [(80, 950), (340, 950)])] +
+    [(ROAD_K, [(x, 750), (x, 1000)]) for x in (100, 160, 220, 280)] +
+    [(ROAD_K, [(470, 240), (446, 232)]),                       # interstate exit to the quarry
+     (DIRT_K, [(446, 232), (432, 222)]),                       # camp track
+     (ROAD_K, [(745, 390), (800, 390), (860, 320), (860, 206)]),  # north-east to the CDC gate
+     (ROAD_K, [(730, 666), (750, 680), (750, 700)]),           # to Vatos
+     (DIRT_K, [(750, 700), (731, 700)]),
      (HIGHWAY_K, HIGHWAY),
-     (HIGHWAY_K, EAST_INTERSTATE)]
+     (HIGHWAY_K, NORTH_INTERSTATE)]
 )
 ROAD_HALF = {HIGHWAY_K: 9.5, STREET_K: 7.5, ROAD_K: 4.5, DIRT_K: 2.5}
 
 PLACES = {   # name: (x, z, label for the sketch)
-    "start": (575, 245, "Story start: outside the department store"),
-    "store": (580, 210, "Department store (Merle's rooftop)"),
-    "tank": (610, 180, "The tank"),
-    "plaza": (520, 150, "Downtown plaza"),
-    "construction": (700, 90, "Construction site (box truck)"),
-    "westin": (580, 90, "Round glass hotel tower"),
-    "bofa": (640, 150, "Tallest tower (gold spire)"),
-    "barricade": (548, 358, "Army barricade"),
-    "highway": (180, 300, "I-85: outbound lanes jammed"),
-    "bridge": (400, 347, "River bridge"),
-    "hospital": (297, 630, "Harrison Memorial Hospital"),
-    "sheriff": (220, 580, "King County Sheriff's Dept."),
-    "grimes": (110, 694, "Grimes house"),
-    "jones": (110, 666, "Morgan & Duane's house"),
-    "park": (170, 645, "Park (bicycle girl)"),
-    "gas": (236, 438, "Gas station (opening scene)"),
-    "farm": (290, 352, "Farmhouse (Rick's horse)"),
-    "vatos": (702, 370, "Vatos (nursing home)"),
-    "camp": (885, 362, "Quarry camp"),
-    "quarry": (940, 432, "Quarry lake"),
-    "graves": (832, 350, "Jim's graves"),
-    "exit": (870, 312, "Interstate exit to the quarry"),
-    "cdc": (840, 90, "CDC (Zone 5)"),
+    "start": (575, 575, "Story start: outside the department store"),
+    "store": (580, 540, "Department store (Merle's rooftop)"),
+    "tank": (610, 510, "The tank"),
+    "plaza": (520, 480, "Downtown plaza"),
+    "construction": (700, 420, "Construction site (box truck)"),
+    "westin": (580, 420, "Round glass hotel tower"),
+    "bofa": (640, 480, "Tallest tower (gold spire)"),
+    "barricade": (608, 688, "Army barricade"),
+    "highway": (470, 790, "I-85: outbound lanes jammed"),
+    "hospital": (317, 900, "Harrison Memorial Hospital"),
+    "sheriff": (240, 850, "King County Sheriff's Dept."),
+    "grimes": (130, 964, "Grimes house"),
+    "jones": (130, 936, "Morgan & Duane's house"),
+    "park": (190, 915, "Park (bicycle girl)"),
+    "gas": (428, 862, "Gas station (opening scene)"),
+    "farm": (560, 750, "Farm (Rick's horse)"),
+    "vatos": (702, 700, "Vatos (nursing home)"),
+    "exit": (468, 240, "Interstate exit to the quarry"),
+    "camp": (410, 217, "Quarry camp"),
+    "quarry": (360, 300, "Quarry lake"),
+    "graves": (400, 175, "Jim's graves"),
+    "cdc": (860, 150, "CDC (Zone 5)"),
 }
 
 
@@ -156,8 +155,8 @@ class Season1:
         t, nrng = self.t, np.random.default_rng(SEED)
         n = 0.55 * value_noise(W, D, 150, nrng) + 0.3 * value_noise(W, D, 60, nrng) + 0.15 * value_noise(W, D, 22, nrng)
         strength = np.full((W, D), 3.0)
-        woods = np.maximum(np.maximum(t.rect_mask(780, 190, 1023, 767, 60), t.rect_mask(0, 0, 340, 270, 50)),
-                           t.rect_mask(480, 620, 780, 767, 50))
+        woods = np.maximum(np.maximum(t.rect_mask(0, 0, 1023, 300, 60), t.rect_mask(0, 300, 330, 700, 50)),
+                           np.maximum(t.rect_mask(760, 720, 1023, 1023, 60), t.rect_mask(800, 260, 1023, 640, 50)))
         strength += 6 * woods
         strength = box_blur(strength, 20)
         t.h = np.clip(np.rint(strength * (n - 0.42) * 2.6), 0, None).astype(int)
@@ -265,13 +264,12 @@ class Season1:
                 s[band & (s == asphalt) & (r > 0.995)] = M("andesite")
         t.occ |= t.road > 0
         # city lots ground and the CDC grounds
-        x0, z0, x1, z1 = CDC_AREA
-        t.surf[805:886, 103:116] = M("smooth_stone")
-        t.surf[785:916, 116:141] = M("black_concrete")
-        for xx in range(788, 914, 4):
-            t.surf[xx, 118:123] = M("white_concrete")
-            t.surf[xx, 134:139] = M("white_concrete")
-        t.surf[836:845, 116:149] = M("black_concrete")
+        t.surf[825:906, 163:176] = M("smooth_stone")
+        t.surf[805:936, 176:201] = M("black_concrete")
+        for xx in range(808, 934, 4):
+            t.surf[xx, 178:183] = M("white_concrete")
+            t.surf[xx, 194:199] = M("white_concrete")
+        t.surf[856:865, 176:209] = M("black_concrete")
 
     # ---------- structures ----------
     def y_at(self, x0, z0, x1, z1):
@@ -301,6 +299,7 @@ class Season1:
 
     def place_house(self, name, x0, z0, facing, rng, check=True, **kw):
         """facing: the side the front door faces (north, east, south, west)."""
+        x0, z0 = x0 + self.off[0], z0 + self.off[1]
         w = kw.pop("w", None) or rng.choice([7, 9, 9, 11])
         d = kw.pop("d", None) or rng.choice([7, 8, 9])
         r = {"north": 0, "east": 1, "south": 2, "west": 3}[facing]
@@ -310,7 +309,7 @@ class Season1:
         y = self.y_at(x0, z0, x0 + ww - 1, z0 + dd - 1)
         found = y - (G + int(self.t.h[x0:x0 + ww, z0:z0 + dd].min()))
         s = P.house(name, x0, y, z0, r, rng, w=w, d=d, found=max(1, found), **kw)
-        return self.add(s)
+        return self.add(s, shifted=True)
 
     def place_car(self, name, cx, cz, along_x, rng, check=True, **kw):
         cx, cz = cx + self.off[0], cz + self.off[1]
@@ -337,7 +336,10 @@ class Season1:
         self.off = CHECKPOINT_OFF
         self.build_checkpoint(rng)
         self.off = (0, 0)
+        self.off = TOWN_OFF
         self.build_town(rng)
+        self.off = (0, 0)
+        self.build_gas_station(rng)
         self.build_farm(rng)
         self.off = NURSING_OFF
         self.build_nursing(rng)
@@ -354,45 +356,45 @@ class Season1:
         self.build_rural_houses(rng)
 
     def build_city(self, rng):
-        cx, cz = 610, 180
+        cx, cz = 610, 510
         blocks = []
         for i in range(len(CITY_XS) - 1):
             for j in range(len(CITY_ZS) - 1):
                 blocks.append((CITY_XS[i] + 8, CITY_ZS[j] + 8, CITY_XS[i + 1] - 8, CITY_ZS[j + 1] - 8))
         for i in range(len(CITY_XS) - 1):
-            blocks.append((CITY_XS[i] + 8, CITY_ZS[-1] + 8, CITY_XS[i + 1] - 8, 332))
+            blocks.append((CITY_XS[i] + 8, CITY_ZS[-1] + 8, CITY_XS[i + 1] - 8, 662))
         y = G + 1
         for (x0, z0, x1, z1) in blocks:
-            if (x0, z0) == (558, 188):     # department store, the rooftop scene
+            if (x0, z0) == (558, 518):     # department store, the rooftop scene
                 s, H = P.tower("department store", x0, z0, x1, z1, y, 5, rng, wall="bricks", glass="glass",
                                front="south", collapse=False, store=True)
                 for yy in range(1, 4 * 5 + 1):
                     s.blocks[(x1 + 1, y + yy, z0 + 6)] = "ladder[facing=east]"     # fire escape to the roof
                 self.add(s)
                 continue
-            if (x0, z0) == (558, 248):     # pawn shop where the story starts, facing the store
-                self.add(P.shop("pawn shop", 570, y, 251, 0, rng, w=11, d=12, floors=2, awning="red", wall="bricks"))
-                self.add(P.shop("diner", 583, y, 251, 0, rng, w=12, d=12, floors=1, awning="white"))
-                self.add(P.shop("hardware store", 558, y, 251, 0, rng, w=11, d=12, floors=2))
-                self.city_block(558, 266, x1, z1, y, rng, cx, cz)
+            if (x0, z0) == (558, 578):     # pawn shop where the story starts, facing the store
+                self.add(P.shop("pawn shop", 570, y, 581, 0, rng, w=11, d=12, floors=2, awning="red", wall="bricks"))
+                self.add(P.shop("diner", 583, y, 581, 0, rng, w=12, d=12, floors=1, awning="white"))
+                self.add(P.shop("hardware store", 558, y, 581, 0, rng, w=11, d=12, floors=2))
+                self.city_block(558, 596, x1, z1, y, rng, cx, cz)
                 continue
-            if (x0, z0) == (618, 128):
+            if (x0, z0) == (618, 458):
                 self.add(skyscraper_spire(x0, z0, x1, z1, y, rng))
                 continue
-            if (x0, z0) == (558, 68):
+            if (x0, z0) == (558, 398):
                 self.add(round_tower(x0, z0, x1, z1, y, rng))
                 continue
-            if (x0, z0) == (498, 128):
+            if (x0, z0) == (498, 458):
                 self.build_plaza(x0, z0, x1, z1, y, rng)
                 continue
-            if (x0, z0) == (678, 68):
+            if (x0, z0) == (678, 398):
                 self.build_construction(x0, z0, x1, z1, y, rng)
                 continue
             self.city_block(x0, z0, x1, z1, y, rng, cx, cz)
-        self.add(P.tank("tank", 603, y, 177, 0))
+        self.add(P.tank("tank", 603, y, 507, 0))
         # the old city hospital stand-in is left out on purpose; Season 1 never goes inside one in the city
         for xx in CITY_XS:
-            for zz in range(50, 332, 22):
+            for zz in range(380, 662, 22):
                 for sx in (xx - 6, xx + 6):
                     if not any(abs(zz - z) < 9 for z in CITY_ZS):
                         P.street_lamp(self.extra_s(), sx, y, zz, rng)
@@ -650,8 +652,8 @@ class Season1:
         self.place_car("ambulance", 315, 646, True, rng, kind="ambulance", wreck=None, check=False)
         self.place_car("ambulance", 268, 655, False, rng, kind="ambulance", wreck="rust", check=False)
         # town park behind the south shops
-        self.t.zone[146:197, 624:671] = PARK
-        self.reserved[146:197, 624:671] = True
+        self.t.zone[166:217, 894:941] = PARK
+        self.reserved[166:217, 894:941] = True
         g = Structure("gazebo", 166, y, 640, 0, 9, 9)
         g.fill(0, 0, 0, 8, 0, 8, "spruce_planks")
         for (px, pz) in ((0, 0), (8, 0), (0, 8), (8, 8), (4, 0), (0, 4), (8, 4), (4, 8)):
@@ -669,8 +671,28 @@ class Season1:
         p.blocks[(160, y, 662)] = "iron_bars"
         P.body(p, 160, y, 663, rng)
         self.add(p, claim=False)
-        # the lone gas station on the country road out of town
-        s = Structure("gas station", 218, y, 425, 0, 36, 27)
+        # neighborhoods: houses along the residential streets and the cross streets
+        self.place_house("Grimes house", 104, 688, "north", rng, check=False, w=11, d=9, floors=2, wall="white_concrete",
+                         roof="dark_oak", burnt=False)
+        self.place_house("Jones house", 104, 664, "south", rng, check=False, w=11, d=8, floors=2, wall="bricks",
+                         roof="spruce", burnt=False)
+        for zc in (530, 680):
+            for x in range(62, 318, 15):
+                if any(abs(x + 5 - c) < 11 for c in (80, 140, 200, 260)):
+                    continue
+                self.place_house("house", x + rng.randint(0, 2), zc - 9 - 9 - rng.randint(0, 2), "south", rng)
+                self.place_house("house", x + rng.randint(0, 2), zc + 9 + rng.randint(0, 2), "north", rng)
+        for xc in (80, 140, 200, 260):
+            for z in range(485, 728, 14):
+                if any(abs(z + 4 - c) < 12 for c in (530, 600, 680)):
+                    continue
+                self.place_house("house", xc - 9 - 9 - rng.randint(0, 2), z, "east", rng)
+                self.place_house("house", xc + 9 + rng.randint(0, 2), z, "west", rng)
+
+    def build_gas_station(self, rng):
+        y = G + 1
+        # the lone gas station off I-85, nothing else around it
+        s = Structure("gas station", 410, y, 850, 0, 36, 27)
         s.fill(0, 0, 0, 35, 0, 26, "smooth_stone")
         s.fill(2, 1, 2, 13, 4, 11, "white_terracotta")      # store
         s.fill(3, 1, 3, 12, 3, 10, "air")
@@ -691,30 +713,13 @@ class Season1:
             s.set(34, yy, 25, "iron_bars")
         s.fill(32, 12, 25, 35, 14, 25, "red_concrete")
         self.add(s)
-        self.reserved[200:262, 405:470] = True
-        self.place_car("gas car", 243, 439, True, rng, check=False, wreck="rust")
-        self.place_car("gas car", 237, 445, False, rng, check=False, wreck="rust")
-        # neighborhoods: houses along the residential streets and the cross streets
-        self.place_house("Grimes house", 104, 688, "north", rng, check=False, w=11, d=9, floors=2, wall="white_concrete",
-                         roof="dark_oak", burnt=False)
-        self.place_house("Jones house", 104, 664, "south", rng, check=False, w=11, d=8, floors=2, wall="bricks",
-                         roof="spruce", burnt=False)
-        for zc in (530, 680):
-            for x in range(62, 318, 15):
-                if any(abs(x + 5 - c) < 11 for c in (80, 140, 200, 260)):
-                    continue
-                self.place_house("house", x + rng.randint(0, 2), zc - 9 - 9 - rng.randint(0, 2), "south", rng)
-                self.place_house("house", x + rng.randint(0, 2), zc + 9 + rng.randint(0, 2), "north", rng)
-        for xc in (80, 140, 200, 260):
-            for z in range(485, 728, 14):
-                if any(abs(z + 4 - c) < 12 for c in (530, 600, 680)):
-                    continue
-                self.place_house("house", xc - 9 - 9 - rng.randint(0, 2), z, "east", rng)
-                self.place_house("house", xc + 9 + rng.randint(0, 2), z, "west", rng)
+        self.reserved[380:480, 835:910] = True
+        self.place_car("gas car", 435, 864, True, rng, check=False, wreck="rust")
+        self.place_car("gas car", 429, 870, False, rng, check=False, wreck="rust")
 
     def build_farm(self, rng):
         M = self.t.mat
-        fields = [(130, 330, 190, 365), (196, 330, 250, 365), (130, 372, 250, 402)]
+        fields = [(560, 800, 620, 835), (626, 800, 680, 835), (560, 842, 680, 872)]
         self.fields = fields
         for (a, b, c, d) in fields:
             self.t.surf[a:c + 1, b:d + 1] = M("farmland[moisture=7]")
@@ -726,18 +731,18 @@ class Season1:
         y = G + 1
         # pasture fence
         f = Structure("pasture fence", 0, y, 0)
-        for xx in range(300, 376):
-            f.blocks[(xx, y, 325)] = "oak_fence"
-            f.blocks[(xx, y, 392)] = "oak_fence"
-        for zz in range(325, 393):
-            f.blocks[(300, y, zz)] = "oak_fence"
-            f.blocks[(375, y, zz)] = "oak_fence"
-        del f.blocks[(300, y, 360)]
+        for xx in range(575, 651):
+            f.blocks[(xx, y, 730)] = "oak_fence"
+            f.blocks[(xx, y, 790)] = "oak_fence"
+        for zz in range(730, 791):
+            f.blocks[(575, y, zz)] = "oak_fence"
+            f.blocks[(650, y, zz)] = "oak_fence"
+        del f.blocks[(575, y, 760)]
         self.add(f, claim=False)
-        self.place_house("farmhouse", 284, 345, "west", rng, check=False, w=13, d=9, floors=2, wall="white_terracotta",
+        self.place_house("farmhouse", 555, 745, "north", rng, check=False, w=13, d=9, floors=2, wall="white_terracotta",
                          roof="dark_oak", burnt=False)
         # barn
-        s = Structure("barn", 282, y, 398, 0, 18, 26)
+        s = Structure("barn", 530, y, 770, 0, 18, 26)
         s.fill(0, 0, 0, 17, 0, 25, "coarse_dirt")
         s.fill(0, 1, 0, 17, 6, 25, "red_terracotta")
         s.fill(1, 1, 1, 16, 6, 24, "air")
@@ -751,7 +756,7 @@ class Season1:
             s.set(rng.randint(1, 16), 1, rng.randint(10, 24), "hay_block")
         s.set(2, 1, 22, P.chest("east", P.LOOT_TOOLS))
         self.add(s)
-        s = Structure("silo", 302, y, 402, 0, 7, 7)
+        s = Structure("silo", 550, y, 778, 0, 7, 7)
         for yy in range(0, 16):
             for xx in range(7):
                 for zz in range(7):
@@ -763,7 +768,7 @@ class Season1:
                 if r_ <= 3.4:
                     s.set(xx, 16 + (r_ < 2) + (r_ < 1), zz, "iron_block")
         self.add(s)
-        self.place_car("tractor", 293, 384, True, rng, kind="pickup", color="green", check=False)
+        self.place_car("tractor", 562, 795, True, rng, kind="pickup", color="green", check=False)
 
     def build_nursing(self, rng):
         y = G + 1
@@ -868,7 +873,7 @@ class Season1:
         # an old quarry conveyor and shed on the rim
         cx, cz, rx, rz = QUARRY_C
         sh = Structure("quarry shed", 0, 0, 0)
-        sx, sz = 880, 360
+        sx, sz = 805, 395
         yb = gy(sx, sz)
         for xx in range(sx, sx + 8):
             for zz in range(sz, sz + 6):
@@ -916,7 +921,7 @@ class Season1:
                     s.blocks[(xx, y + H + yy, zz)] = "iron_block"
         self.add(s)
         # fence with a gate on the drive
-        x0, z0, x1, z1 = CDC_AREA
+        x0, z0, x1, z1 = (720, 30, 862, 138)   # written at the old spot, moved by CDC_OFF
         f = Structure("cdc fence", 0, y, 0)
         for xx in range(x0, x1 + 1):
             for zz in (z0, z1):
@@ -958,15 +963,15 @@ class Season1:
         """Jim's graves on the hillside above the camp: mounds with wooden markers."""
         s = Structure("graves", 0, 0, 0)
         for i in range(12):
-            x, z = 822 + (i % 6) * 4, 345 + (i // 6) * 5
+            x, z = 390 + (i % 6) * 4, 168 + (i // 6) * 5
             gy = G + int(self.t.h[x, z]) + 1
             s.blocks[(x, gy - 1, z)] = "coarse_dirt"
             s.blocks[(x, gy - 1, z + 1)] = "coarse_dirt"
             if i < 9:
                 s.blocks[(x, gy, z)] = "spruce_fence"
                 s.blocks[(x, gy + 1, z)] = "spruce_fence"
-        gy = G + int(self.t.h[846, 351]) + 1
-        s.blocks[(846, gy, 351)] = "spruce_trapdoor[half=bottom,facing=north]"
+        gy = G + int(self.t.h[414, 174]) + 1
+        s.blocks[(414, gy, 174)] = "spruce_trapdoor[half=bottom,facing=north]"
         self.add(s)
 
     def build_skyline_props(self, rng):
@@ -975,15 +980,15 @@ class Season1:
         s = Structure("rooftop", 0, 0, 0)
         roof = y + 4 * 5 + 1
         for yy in range(0, 3):
-            s.blocks[(590, roof + yy, 200)] = "iron_bars"
-        s.blocks[(590, roof + 3, 200)] = "iron_bars"
-        s.blocks[(591, roof, 200)] = "chain[axis=x]"
-        s.blocks[(592, roof, 200)] = "red_carpet"
-        s.blocks[(592, roof, 201)] = "red_carpet"
+            s.blocks[(590, roof + yy, 530)] = "iron_bars"
+        s.blocks[(590, roof + 3, 530)] = "iron_bars"
+        s.blocks[(591, roof, 530)] = "chain[axis=x]"
+        s.blocks[(592, roof, 530)] = "red_carpet"
+        s.blocks[(592, roof, 531)] = "red_carpet"
         self.add(s, claim=False)
         # the box truck at the construction site and the red sports car with its alarm
-        self.place_car("box truck", 690, 108, True, rng, kind="van", color="white", wreck=None, check=False)
-        self.place_car("red sports car", 712, 125, True, rng, kind="sedan", color="red", wreck=None, check=False)
+        self.place_car("box truck", 690, 438, True, rng, kind="van", color="white", wreck=None, check=False)
+        self.place_car("red sports car", 712, 455, True, rng, kind="sedan", color="red", wreck=None, check=False)
 
     def build_bridge(self, rng):
         t = self.t
@@ -1013,8 +1018,8 @@ class Season1:
         for med in meds.values():
             self.add(med, claim=False)
         # main street lamps in town
-        for xx in range(44, 330, 20):
-            for zz in (594, 606):
+        for xx in range(64, 350, 20):
+            for zz in (864, 876):
                 P.street_lamp(self.extra_s(), xx, G + 1, zz, rng)
         # rubble and junk on city streets
         xs, zs = np.nonzero((t.road == STREET_K) & (t.zone == CITY))
@@ -1047,7 +1052,7 @@ class Season1:
                                                           "white_carpet", "black_carpet"])
         # city streets: cars along the curbs, a few wrecks in the middle
         for xx in CITY_XS:
-            for zz in range(50, 332, 9):
+            for zz in range(380, 662, 9):
                 if any(abs(zz - c) < 10 for c in CITY_ZS):
                     continue
                 if rng.random() < 0.4:
@@ -1059,7 +1064,7 @@ class Season1:
                 if rng.random() < 0.4:
                     self.place_car("street car", xx, zz + rng.choice([-3, 3]), True, rng)
         for _ in range(6):    # burnt pile-up around the tank
-            self.place_car("burnt car", 610 + rng.randint(-12, 12), 180 + rng.randint(-12, 12), rng.random() < 0.5, rng, wreck="burnt")
+            self.place_car("burnt car", 610 + rng.randint(-12, 12), 510 + rng.randint(-12, 12), rng.random() < 0.5, rng, wreck="burnt")
         # town streets and rural roads
         for kind, pts, dist, side, along, sdir in self.road_fields:
             if kind != ROAD_K:
@@ -1075,8 +1080,8 @@ class Season1:
 
     def build_rural_houses(self, rng):
         # farmhouses and trailers dotted along the country roads
-        spots = [(10, 585, "south"), (25, 610, "north"), (100, 290, "south"), (60, 320, "north"), (520, 520, "west"),
-                 (560, 470, "south"), (470, 600, "north"), (640, 420, "north")]
+        spots = [(360, 760, "south"), (300, 700, "south"), (700, 880, "north"), (760, 840, "west"), (820, 600, "north"),
+                 (900, 560, "north"), (60, 1000, "north"), (640, 300, "south"), (700, 260, "south")]
         for (x, z, f) in spots:
             self.place_house("country house", x, z, f, rng)
 
